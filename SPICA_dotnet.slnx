@@ -77,6 +77,8 @@
     <File Path="Logo/STARS/Mini/STARS_LOGO_Mini_Trans.png" />
   </Folder>
   <Folder Name="/Solution Items/">
+    <File Path="LICENSE" />
+    <File Path="NOTICE" />
     <File Path="README.md" />
   </Folder>
   <Folder Name="/Tool/">

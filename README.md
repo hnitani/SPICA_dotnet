@@ -81,8 +81,10 @@ ToolGUI のプロジェクトと SimpleScanApp は Windows Forms アプリ(`net1
 
 ## ライセンス
 
-kernel、manager、syslogger、mono、erxc、nctx、pm16c04、pm16c16、Lib_STARS は Apache License 2.0 です。
-各プロジェクトのフォルダにある `LICENSE` と、`NOTICE` がある場合はそれも参照してください。
+Apache License 2.0([LICENSE](LICENSE))です。移植元の著作権表示は [NOTICE](NOTICE) にあります。
+
+プロジェクトのフォルダに `LICENSE` や `NOTICE` がある場合は、そのプロジェクトについてはそれを参照してください。
+フォルダに `LICENSE` がないプロジェクトには、ルートの `LICENSE` を適用します。
 
 `Logo` フォルダの STARS / SPICA のロゴは、このライセンスの対象外です。
 利用条件は [Logo/README.md](Logo/README.md) を参照してください。
