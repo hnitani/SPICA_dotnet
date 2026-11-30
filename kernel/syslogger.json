@@ -1,0 +1,9 @@
+{
+  // 組み込みの syslogger の設定(kernel.json の "Syslogger": 1 で有効)。保存すると自動で読み直す。
+  // 単体の syslogger の STARS_IP / STARS_Port / STARS_Keyword / STARS_Keyfile は書いても無視する。
+
+  "STARS_Node": "syslogger",   // 接続するノード名(変更は再起動後に反映)
+  "Logfile_Path": "syslog",    // ログの出力先(相対パスは実行ファイルのフォルダが基準)
+  "MaxLogLengthLimit": 0,      // 1 件に残す最大文字数。0 は無制限
+  "IgnoreWords": []            // いずれかを含むメッセージは記録しない
+}

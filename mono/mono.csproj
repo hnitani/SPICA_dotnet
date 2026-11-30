@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>mono</AssemblyName>
+    <!-- バージョン表示のオプションで出る値。Program.cs の Version と合わせる -->
+    <Version>1.1.0</Version>
+    <RootNamespace>MonoClient</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="mono_m2g_vd2_Script3.8th\**" />
+    <EmbeddedResource Remove="mono_m2g_vd2_Script3.8th\**" />
+    <None Remove="mono_m2g_vd2_Script3.8th\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- STARS 通信は Lib_STARS の StarsInterface3 を使う -->
+    <ProjectReference Include="..\Lib_STARS\Lib_STARS.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 認証キーと設定を出力フォルダへコピーする (parameters.txt は mono が出力フォルダに作るのでコピーしない) -->
+    <Content Include="mono.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 設定ファイルが無いときに書き出す雛形 -->
+    <EmbeddedResource Include="mono.json" LogicalName="mono.default.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="mono.key">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="3.0.0" />
+  </ItemGroup>
+
+</Project>

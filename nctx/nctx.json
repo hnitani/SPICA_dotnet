@@ -1,0 +1,48 @@
+{
+  // nctx 設定ファイル (旧 config.pl 相当)。--config で別のファイルを指定できる。
+  //
+  // トップレベルのキーがノード名 (nct08 / ct16 など)。起動時に指定したノード名のものが使われる。
+  // "Common" は全ノード共通の既定値 (ノード側の値で上書きされる)。
+  //
+  //   StarsServer      STARS サーバのホスト (既定 localhost)
+  //   StarsPort        STARS サーバのポート (既定 6057)
+  //   StarsKey         キーファイル (既定 <ノード名>.key)
+  //   DeviceIpAddr     NCT08/CTxx(NPort) の IP アドレス
+  //   DevicePort       装置(NPort)のポート番号 (既定 7777)
+  //   ChName           カウンタ名の配列 (末尾はタイマ。タイマを除く数は 8 の倍数)。省略時は C00.. TMR
+  //   RawEnable        true にすると SendRawCommand を使える
+  //   ReadValueFormat  "D": 10進(RDAL?) "X": 16進(RDALH?)。省略時は機種/版数で自動
+  //   ChangedValue     true にすると停止時に _ChangedValue / _ChangedIsOverflow を送る
+  //   StopOverflow     true にするとオーバーフロー検出でカウントを止める
+  //   OverflowValue    負数。オーバーフロー時にカウンタ値の代わりに返す値
+  //   Flushdata        カウント中に _ChangedValue を送る間隔 [ms] (100 の倍数)。0 は送らない
+  //   Register         複数台を登録する場合の接続先の配列。各要素の項目は
+  //                    DeviceIpAddr, DevicePort, NodeName, CounterTag, NodeNo, ChName (どれも省略可)
+
+  "ct08": {
+    "StarsServer": "localhost",
+    "DeviceIpAddr": "192.168.100.151",
+    "DevicePort": 7777
+    // "ChName": [ "C00", "C01", "C02", "C03", "C04", "C05", "C06", "C07", "TMR" ]
+  },
+
+  "ct16": {
+    "StarsServer": "localhost",
+    "DeviceIpAddr": "192.168.100.151",
+    "DevicePort": 7777
+    // "ChName": [ "C00", "C01", "C02", "C03", "C04", "C05", "C06", "C07",
+    //             "C08", "C09", "C10", "C11", "C12", "C13", "C14", "C15", "TMR" ]
+  },
+
+  "nct08": {
+    "StarsServer": "localhost",
+    "DeviceIpAddr": "192.168.100.151",
+    "DevicePort": 7777
+  },
+
+  "ct48": {
+    "StarsServer": "localhost",
+    "DeviceIpAddr": "192.168.100.151",
+    "DevicePort": 7777
+  }
+}

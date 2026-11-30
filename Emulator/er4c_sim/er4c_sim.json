@@ -1,0 +1,27 @@
+{
+  // er4c_sim (仮想の ER4C-04A / ER2C-04A) の設定ファイル。--config で別のファイルを指定できる。
+  // すべて省略でき、下の値が既定値。
+  //
+  //   ListenAddress    待ち受ける IP アドレス。"0.0.0.0" にすると他のマシンからも接続できる
+  //   Port             待ち受けるポート (--port が優先)
+  //   Version          VER? の応答
+  //   HardwareVersion  VERH? の応答
+  //   ChannelCount     チャネル数 (ER4C は 4、ER2C は 2)
+  //   InitialCount     起動時のカウント値
+  //   Rate             カウント値の変化の速さ (カウント/秒。負も可。0 は変化しない)
+  //   ZDelay           ZC (原点サーチ) の後、Z 相が届いてクリアされるまでの秒数。負なら届かない
+  //   Channels         チャネル "A"-"D" ごとに InitialCount / Rate / ZDelay を上書き
+
+  "ListenAddress": "127.0.0.1",
+  "Port": 7777,
+  "Version": "1.00 20-10-06 ER4C-04A",
+  "HardwareVersion": "HD-Ver.01",
+  "ChannelCount": 4,
+
+  "InitialCount": 0,
+  "Rate": 0,
+  "ZDelay": 2
+  // "Channels": {
+  //   "A": { "InitialCount": 123456, "Rate": 1000 }
+  // }
+}

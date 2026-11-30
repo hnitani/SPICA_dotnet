@@ -1,0 +1,47 @@
+{
+  // STARS manager 設定ファイル。--config で別のファイルを指定できる。
+  "NodeName": "manager",
+  "StarsServer": "localhost",
+  "StarsPort": 6057,
+  "StarsKey": "manager.key",
+  // AutoRestart の確認間隔 (ミリ秒, 既定 10000)
+  "StarsInterval": 10000,
+  // true: 接続の失敗・切断で終了せず、再接続を繰り返す
+  "Retry": false,
+
+  // ログ出力 (Logdir 必須)
+  "Logging": false,
+  "Logdir": "log",
+
+  // true: 停止時に子プロセスを強制終了する
+  // false: 標準入力を閉じて終了を待ち、StopTimeout(ミリ秒)内に終わらなければ強制終了する
+  "UseKill": true,
+  "StopTimeout": 3000,
+  // 操作を許可するノード
+  "MasterNode": [ "term1", "manager-cntrl" ],
+
+  // 起動時に実行するコマンド (数字だけの要素は待ち秒数)
+  "AutoRun": [ "sysloggerplus" ],
+
+  // AutoRestart が true のコマンドは、終了していたら再起動する (terminate した場合を除く)
+  "Devices": {
+    "syslogger": {
+      "Command": "perl syslogger",
+      "Dir": "/var/log/stars",
+      "AutoRestart": true,
+      "CheckInterval": 10000
+    },
+    "sysloggerplus": {
+      "Command": "dotnet SysloggerPlus.dll",
+      "Dir": "/home/blco/stars/client/syslogger_plus",
+      "AutoRestart": true,
+      "CheckInterval": 10000
+    },
+    "pm16c1": {
+      "Command": "python3 pypmc.py --nodename pm16c1",
+      "Dir": "/home/blco/stars/client/pm16c16",
+      "AutoRestart": true,
+      "CheckInterval": 10000
+    }
+  }
+}

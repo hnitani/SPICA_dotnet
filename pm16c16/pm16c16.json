@@ -1,0 +1,28 @@
+{
+  // pm16c16 設定ファイル (旧 config.cfg 相当)。--config で別のファイルを指定できる。
+  //
+  // トップレベルのキーがノード名。起動時に指定したノード名のものが使われる。
+  // "Common" は全ノード共通の既定値 (ノード側の値で上書きされる)。
+  //
+  //   StarsServer             STARS サーバのホスト (既定 localhost)
+  //   StarsPort               STARS サーバのポート (既定 6057)
+  //   StarsKey                キーファイル (既定 <ノード名>.key)
+  //   DeviceIpAddr            PM16C-16 の IP アドレス (必須)
+  //   DevicePort              PM16C-16 のポート番号 (既定 7777)
+  //   ChName                  チャネル名の配列 (0 番から順。16 個まで。足りない分は ch<番号>)
+  //   LimitStatusChannelList  _ChangedLimitStatus イベントを出すチャネル (名前/番号の配列。"*" で全部)
+  //   PM16C04Compatible       true で PM16C-04 互換の動作 (_ChangedCtlIsBusy を送る、GetHomePosition の応答など)
+  //   RawEnable               true で SendRawCommand を有効にする
+  //   AllReplyEnable          true で ALL_REP の状態を有効扱いにする
+
+  "pm16c16": {
+    "StarsServer": "localhost",
+    "DeviceIpAddr": "192.168.1.55",
+    "DevicePort": 7777
+    // "ChName": [ "att", "s1l", "s1r", "s1t", "s1b", "s2l", "s2r", "s2t", "s2b", "s3t", "s3b", "s3l", "s3r", "c_x", "c_y", "c_z" ],
+    // "LimitStatusChannelList": "*",
+    // "PM16C04Compatible": true,
+    // "RawEnable": true,
+    // "AllReplyEnable": true
+  }
+}

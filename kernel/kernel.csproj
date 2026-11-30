@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>kernel</AssemblyName>
+    <RootNamespace>StarsKernel</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 設定ファイルは実行ファイルと同じフォルダへコピーする -->
+    <None Update="kernel.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="manager.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="syslogger.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- ノードの鍵ファイル(<node>.key / <node>.allow) -->
+    <Content Include="keys\**\*" Link="keys\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="3.0.0" />
+  </ItemGroup>
+
+</Project>

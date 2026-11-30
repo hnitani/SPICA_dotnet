@@ -1,0 +1,90 @@
+<Solution>
+  <Folder Name="/Application/">
+    <Project Path="SimpleScanApp/SimpleScanApp.csproj" Id="6061ff41-2d0d-4dbe-884b-8094bb7de636" />
+  </Folder>
+  <Folder Name="/Client/">
+    <Project Path="mono/mono.csproj" />
+  </Folder>
+  <Folder Name="/Core/">
+    <Project Path="kernel/kernel.csproj" />
+    <Project Path="manager/manager.csproj" />
+    <Project Path="syslogger/syslogger.csproj" />
+  </Folder>
+  <Folder Name="/Driver/">
+    <Project Path="erxc/erxc.csproj" />
+    <Project Path="nctx/nctx.csproj" />
+    <Project Path="pm16c04/pm16c04.csproj" />
+    <Project Path="pm16c16/pm16c16.csproj" />
+  </Folder>
+  <Folder Name="/Emulator/">
+    <Project Path="Emulator/ctxx01f_sim/ctxx01f_sim.csproj" />
+    <Project Path="Emulator/er4c_sim/er4c_sim.csproj" />
+    <Project Path="Emulator/pm16c04_sim/pm16c04_sim.csproj" />
+    <Project Path="Emulator/pm16c16_sim/pm16c16_sim.csproj" />
+  </Folder>
+  <Folder Name="/Lib/">
+    <Project Path="Lib_STARS/Lib_STARS.csproj" />
+  </Folder>
+  <Folder Name="/Logo/">
+    <File Path="Logo/README.md" />
+  </Folder>
+  <Folder Name="/Logo/SPICA/">
+    <File Path="Logo/SPICA/SPICA_LOGO.ai" />
+    <File Path="Logo/SPICA/SPICA_LOGO.pdf" />
+    <File Path="Logo/SPICA/SPICA_LOGO.png" />
+    <File Path="Logo/SPICA/SPICA_LOGO.svg" />
+    <File Path="Logo/SPICA/SPICA_LOGO_Dark.ai" />
+    <File Path="Logo/SPICA/SPICA_LOGO_Dark.pdf" />
+    <File Path="Logo/SPICA/SPICA_LOGO_Dark.png" />
+    <File Path="Logo/SPICA/SPICA_LOGO_Dark.svg" />
+    <File Path="Logo/SPICA/SPICA_LOGO_Dark_Trans.png" />
+    <File Path="Logo/SPICA/SPICA_LOGO_Trans.png" />
+  </Folder>
+  <Folder Name="/Logo/SPICA/Mini/">
+    <File Path="Logo/SPICA/Mini/SPICA_LOGO_Mini.ai" />
+    <File Path="Logo/SPICA/Mini/SPICA_LOGO_Mini.pdf" />
+    <File Path="Logo/SPICA/Mini/SPICA_LOGO_Mini.png" />
+    <File Path="Logo/SPICA/Mini/SPICA_LOGO_Mini.svg" />
+    <File Path="Logo/SPICA/Mini/SPICA_LOGO_Mini_Dark.ai" />
+    <File Path="Logo/SPICA/Mini/SPICA_LOGO_Mini_Dark.pdf" />
+    <File Path="Logo/SPICA/Mini/SPICA_LOGO_Mini_Dark.png" />
+    <File Path="Logo/SPICA/Mini/SPICA_LOGO_Mini_Dark.svg" />
+    <File Path="Logo/SPICA/Mini/SPICA_LOGO_Mini_Dark_Trans.png" />
+    <File Path="Logo/SPICA/Mini/SPICA_LOGO_Mini_Trans.png" />
+  </Folder>
+  <Folder Name="/Logo/STARS/">
+    <File Path="Logo/STARS/STARS_LOGO.ai" />
+    <File Path="Logo/STARS/STARS_LOGO.pdf" />
+    <File Path="Logo/STARS/STARS_LOGO.png" />
+    <File Path="Logo/STARS/STARS_LOGO.svg" />
+    <File Path="Logo/STARS/STARS_LOGO_Dark.ai" />
+    <File Path="Logo/STARS/STARS_LOGO_Dark.pdf" />
+    <File Path="Logo/STARS/STARS_LOGO_Dark.png" />
+    <File Path="Logo/STARS/STARS_LOGO_Dark.svg" />
+    <File Path="Logo/STARS/STARS_LOGO_Dark_Trans.png" />
+    <File Path="Logo/STARS/STARS_LOGO_Trans.png" />
+  </Folder>
+  <Folder Name="/Logo/STARS/Mini/">
+    <File Path="Logo/STARS/Mini/STARS_LOGO_Mini.ai" />
+    <File Path="Logo/STARS/Mini/STARS_LOGO_Mini.pdf" />
+    <File Path="Logo/STARS/Mini/STARS_LOGO_Mini.png" />
+    <File Path="Logo/STARS/Mini/STARS_LOGO_Mini.svg" />
+    <File Path="Logo/STARS/Mini/STARS_LOGO_Mini_Dark.ai" />
+    <File Path="Logo/STARS/Mini/STARS_LOGO_Mini_Dark.pdf" />
+    <File Path="Logo/STARS/Mini/STARS_LOGO_Mini_Dark.png" />
+    <File Path="Logo/STARS/Mini/STARS_LOGO_Mini_Dark.svg" />
+    <File Path="Logo/STARS/Mini/STARS_LOGO_Mini_Dark_Trans.png" />
+    <File Path="Logo/STARS/Mini/STARS_LOGO_Mini_Trans.png" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Tool/">
+    <Project Path="managercfg2json/managercfg2json.csproj" />
+  </Folder>
+  <Folder Name="/ToolGUI/">
+    <Project Path="erxc_config/erxc_config.csproj" />
+    <Project Path="managercntrl/managercntrl.csproj" />
+    <Project Path="mono_config/mono_config.csproj" />
+  </Folder>
+</Solution>

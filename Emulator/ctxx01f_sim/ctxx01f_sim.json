@@ -1,0 +1,29 @@
+{
+  // ctxx01f_sim (仮想の CTxx-01F カウンタ・タイマ) の設定ファイル。--config で別のファイルを指定できる。
+  // すべて省略でき、下の値が既定値。
+  //
+  //   ListenAddress     待ち受ける IP アドレス。"0.0.0.0" にすると他のマシンからも接続できる
+  //   Port              待ち受けるポート (--port が優先)
+  //   Version           VER? の応答。型式 (CT08 / CT16 / CT32 / CT48 / CT64) でチャネル数が決まる
+  //   HardwareVersion   VERH の応答
+  //   Rate              各チャネルの入力パルス (カウント/秒)
+  //   InitialCount      起動時のカウント値
+  //   GateOnTime        外部ゲート信号の ON 時間 (us)。GSTRT / GESTRT で使う
+  //   GateOffTime       同 OFF 時間 (us)
+  //   ClearTime         CLGSAL にかかる秒数。この間は応答しない
+  //   Channels          チャネル番号ごとに、Rate / InitialCount を上書き
+
+  "ListenAddress": "127.0.0.1",
+  "Port": 7777,
+  "Version": "1.08 19-11-07 CT08-01F",
+  "HardwareVersion": "HD-VER 4",
+  "Rate": 1000,
+  "InitialCount": 0,
+  "GateOnTime": 10000,
+  "GateOffTime": 10000,
+  "ClearTime": 30
+  // "Channels": {
+  //   "0": { "Rate": 100000 },
+  //   "1": { "InitialCount": 4294967000 }
+  // }
+}

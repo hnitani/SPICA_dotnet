@@ -1,0 +1,34 @@
+{
+  // STARS Kernel の設定。// と /* */ のコメント、末尾カンマが使える。
+
+  // ---- 起動時の設定: コマンドライン引数を指定すると、そちらが優先される。変更は再起動後に反映。
+  "Port": 6057,
+  "KeyDir": "keys",        // 鍵ファイルのフォルダ(相対パスは実行ファイルのフォルダが基準)
+  "Manager": 0,            // 1: 組み込みの manager(manager.json)を動かす
+  "Syslogger": 0,          // 1: 組み込みの syslogger(syslogger.json)を動かす
+  "LogDir": "",            // ログファイルのフォルダ。空ならコンソールのみ
+  "LogKeep": null,         // ログを残す日数。null は無制限
+  "LogLevel": 1,           // 0=debug, 1=info, 2=warn, 3=error
+  "LogFormat": "text",     // text または json
+
+  // ---- 以下は書き換えると自動で読み直す。
+  // 接続を許可するホスト(正規表現。* は任意の文字列)。空ならすべて拒否。例: "192.168.11.*"
+  "AllowHosts": [ "127.0.0.1", "localhost" ],
+  // ノードごとの接続元の制限(AllowHosts に加えて確認する)。指定の無いノードは制限しない。
+  // 例: { "term1": [ "192.168.11.104", "beamline-pc" ] }
+  "NodeAllowHosts": {},
+  // "送信元>宛先 コマンド" の正規表現。例: ".*>System disconnect"
+  "CommandDeny": [],
+  "CommandAllow": [],
+  // 同名ノードの後からの接続で置き換えてよいか。"ノード名" または "ノード名 ホスト名"
+  "ReconnectableDeny": [],
+  "ReconnectableAllow": [],
+  // "別名": "実ノード名"
+  "Aliases": { "Dev3": "Dev1.pm1" },
+  // 同じ名前で複数接続できるノード(<名前>.<yyyyMMddHHmmss> として登録される)
+  "ShareNodes": [ "share1", "share2" ],
+  // すべてのメッセージのコピーを受け取るノード
+  "DebuggerNodes": [ "Debugger", "Debugger2", "Debugger3" ],
+  // System disconnect を実行できるノード
+  "AdminNodes": [ "Debugger", "term1" ]
+}

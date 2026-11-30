@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>pm16c16</AssemblyName>
+    <RootNamespace>Pm16c16Client</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- STARS 通信は Lib_STARS の StarsClient、装置との通信は TcpSerialClient を使う -->
+    <ProjectReference Include="..\Lib_STARS\Lib_STARS.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 設定ファイル (旧 config.cfg 相当) を出力フォルダへコピーする -->
+    <Content Include="pm16c16.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 設定ファイルが無いときに書き出す雛形 -->
+    <EmbeddedResource Include="pm16c16.json" LogicalName="pm16c16.default.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="3.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="pm16c16.key">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

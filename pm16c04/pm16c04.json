@@ -1,0 +1,37 @@
+{
+  // pm16c04 設定ファイル (旧 config.pl 相当)。--config で別のファイルを指定できる。
+  //
+  // トップレベルのキーがノード名。起動時に指定したノード名のものが使われる。
+  // "Common" は全ノード共通の既定値 (ノード側の値で上書きされる)。
+  //
+  //   StarsServer   STARS サーバのホスト (既定 localhost)
+  //   StarsPort     STARS サーバのポート (既定 6057)
+  //   StarsKey      キーファイル (既定 <ノード名>.key)
+  //   DeviceIpAddr  PM16C-04 / 04X (NPort) の IP アドレス (必須)
+  //   DevicePort    装置(NPort)のポート番号 (既定 7777)
+  //   ChName        モータ名の配列 (必須。16 個。0 番から順)
+  //   RawEnable     true で SendRawCommand を有効にする
+  //   TestEnable    true で開発用の devact / devsend を有効にする
+
+  "pm16c04": {
+    "StarsServer": "192.168.11.100",
+    "DeviceIpAddr": "192.168.11.123",
+    "DevicePort": 7777,
+    "ChName": [ "th", "d1", "dth1", "al1", "l2", "d2", "dth2", "al2", "m1u", "m1d", "m1db", "m2u", "m2d", "m2ub", "m2db", "MotorF" ]
+  },
+
+  "pm16c021": {
+    "StarsServer": "192.168.11.100",
+    "DeviceIpAddr": "192.168.11.123",
+    "DevicePort": 7777,
+    "ChName": [ "th", "d1", "dth1", "al1", "l2", "d2", "dth2", "al2", "m1u", "m1d", "m1db", "m2u", "m2d", "m2ub", "m2db", "MotorF" ]
+  },
+
+  // PM16C-04X の例 (VER? の応答に PM16C-04X が含まれていれば自動で 04X として動く)
+  "pm16c4x": {
+    "StarsServer": "localhost",
+    "DeviceIpAddr": "192.168.11.131",
+    "DevicePort": 7777,
+    "ChName": [ "th", "dth1", "d1", "al1", "Mt4", "d2", "al2", "Mt7", "M1UH", "M1UV", "M1DV", "M1DH", "M1Db", "MtD", "MtE", "MtF" ]
+  }
+}

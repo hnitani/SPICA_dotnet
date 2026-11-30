@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>nctx</AssemblyName>
+    <RootNamespace>NctxClient</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- STARS 通信は Lib_STARS の StarsClient、装置との通信は TcpSerialClient を使う -->
+    <ProjectReference Include="..\Lib_STARS\Lib_STARS.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 旧 config.pl に相当する設定ファイルを出力フォルダへコピーする -->
+    <Content Include="nctx.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 設定ファイルが無いときに書き出す雛形 -->
+    <EmbeddedResource Include="nctx.json" LogicalName="nctx.default.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="3.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 直下に置いたキーファイルを出力フォルダへコピーする -->
+    <None Update="nct08.key">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="ct08.key">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="ct16.key">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="ct32.key">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="ct48.key">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,28 @@
+{
+  // pm16c16_sim (仮想の PM16C-16) の設定ファイル。--config で別のファイルを指定できる。
+  // すべて省略でき、下の値が既定値。
+  //
+  //   ListenAddress          待ち受ける IP アドレス。"0.0.0.0" にすると他のマシンからも接続できる
+  //   Port                   待ち受けるポート (--port が優先)
+  //   Version                VER? の応答。PM16C-16A にするには "V1.00 25-08-10 PM16C-16A"
+  //   InitialPosition        起動時の位置
+  //   CwLimit / CcwLimit     CW / CCW リミットスイッチの位置
+  //   HomePosition           原点センサの位置
+  //   LowSpeed / MiddleSpeed / HighSpeed   速度 (pps)
+  //   Channels               チャネル番号 (0-15) ごとに、位置と速度を上書き
+
+  "ListenAddress": "127.0.0.1",
+  "Port": 7777,
+  "Version": "1.19 23-09-28 PM16C-16",
+
+  "InitialPosition": 0,
+  "CwLimit": 1000000,
+  "CcwLimit": -1000000,
+  "HomePosition": -5000,
+  "LowSpeed": 10,
+  "MiddleSpeed": 650,
+  "HighSpeed": 3700
+  // "Channels": {
+  //   "0": { "CwLimit": 20000, "CcwLimit": -20000, "HomePosition": 0 }
+  // }
+}

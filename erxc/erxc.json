@@ -1,0 +1,71 @@
+{
+  // erxc 設定ファイル (旧 config.pl 相当)。--config で別のファイルを指定できる。
+  //
+  // トップレベルのキーがノード名 (er4c / er2c など)。起動時に指定したノード名のものが使われる。
+  // "Common" は全ノード共通の既定値 (ノード側の値で上書きされる)。
+  //
+  //   ChName           チャンネル名の配列 (1〜4 個。順に装置の A B C D に対応)
+  //   StarsServer      STARS サーバのホスト (既定 localhost)
+  //   StarsPort        STARS サーバのポート (既定 6057)
+  //   StarsKey         キーファイル (既定 <ノード名>.key)
+  //   DeviceIpAddr     ER2C/ER4C(NPort) の IP アドレス
+  //   DevicePort       装置(NPort)のポート番号 (既定 7777)
+  //   DeviceTimeout    装置応答の受信待ち上限(秒, 既定 1)。超えると Device error.
+  //   DataLengthOption "L" にするとカウント値が 10 桁(S3)。それ以外は 7 桁(S2)
+  //   Channels         チャンネルごとの設定 (省略時は括弧内の値)
+  //     Calc     GetValue の計算式 ("INPUT*FACTOR+OFFSET")。INPUT FACTOR OFFSET と数値、+ - * / ( ) が使える
+  //     Factor   係数 (1)。数値、または "0.002/3600" のような式の文字列
+  //     Offset   オフセット (0)。実行中に SetOffset などで変更できる
+  //     Format   出力書式 ("%.4f")。%.Nf / %d / %e / %g が使える
+  //     Average  GetValue で装置から読んで平均する回数 (1)
+  //
+  // 注意: Offset / Factor / Average / Calc を実行中に変更すると、このファイルが書き直され、コメントは消える。
+
+  "er4c": {
+    "ChName": [ "G", "M2", "C", "D" ],
+    "StarsServer": "localhost",
+    "DeviceIpAddr": "192.168.100.153",
+    "DevicePort": 7777,
+    "Channels": {
+      // Calc.C / Calc.D は既定 (INPUT*FACTOR+OFFSET)
+      // Offset.G: Gr300 用は -87703.854、Gr800 用は -50859.7
+      "G": {
+        "Calc": "(INPUT - OFFSET) * FACTOR",
+        "Offset": -87703.854,
+        "Factor": "-0.002/3600.0",
+        "Format": "%.8f"
+      },
+      "M2": {
+        "Calc": "(INPUT - OFFSET) * FACTOR",
+        "Offset": 1280651.5,
+        "Factor": "-0.002/3600.0",
+        "Format": "%.8f"
+      }
+    }
+  },
+
+  "er2c": {
+    "ChName": [ "M2", "G" ],
+    "StarsServer": "localhost",
+    // "DeviceIpAddr": "192.168.2.32",
+    "DeviceIpAddr": "192.168.156.123",
+    "DevicePort": 7777,
+    "DataLengthOption": "L",
+    "Channels": {
+      "M2": {
+        "Calc": "INPUT * FACTOR * -1 + OFFSET",
+        "Offset": 0.508564,
+        "Factor": "0.002/3600",
+        "Format": "%.6f",
+        "Average": 20
+      },
+      "G": {
+        "Calc": "INPUT * FACTOR + OFFSET",
+        "Offset": 1.0148,
+        "Factor": "0.002/3600",
+        "Format": "%.6f",
+        "Average": 20
+      }
+    }
+  }
+}

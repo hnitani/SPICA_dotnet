@@ -1,0 +1,97 @@
+// mono の設定 (STARS 接続パラメータと、旧 common.pl / Common.cs の機械定数)。起動時に読み込む。コメント(//)と末尾カンマが使える。
+// nodes / constants の値の名前は Common.cs の public フィールド名と同じ。ここに無い/足りない項目は起動時にエラーになる。
+{
+  // ---- STARS サーバへの接続 ----
+  "connection": {
+    "server": "localhost",
+    "port": 6057,
+    "nodeName": "mono",
+    "keyFile": "mono.key"
+  },
+
+  // ---- 動作の指定 ----
+  "options": {
+    "SyncGrX": true,                    // true なら SetLinesValue で GrX もそのグレーティングの GxPosition へ動かす
+    "SyncMonitor": false                // true なら SetLinesValue で GrX を動かすときモニタ (MonitorCtlNode) を In → Out する
+  },
+
+  // ---- STARS ノード名 ----
+  "nodes": {
+    "CtlG": "pm16c2",
+    "CtlM": "pm16c2",
+    "CtlGrX": "pm16c2",
+    "CtlEncG": "er4c",
+    "CtlEncM": "er4c",
+    "MotorG": "pm16c2.ch13",
+    "MotorM": "pm16c2.ch12",
+    "EncoderG": "er4c.G",
+    "EncoderM": "er4c.M2",
+    "MotorGrX": "pm16c2.ch14",
+    "MonitorCtlNode": "monitor"        // GrX 移動時に出し入れするモニタ
+  },
+
+  // ---- 機械定数 ----
+  "constants": {
+    "CollisionHazard": 3.5,             // ThG > ThM + この値 => 衝突
+    "ZerothHazard": 0.1,                // ThG < ThM + この値 => 0次光
+
+    "G_Angle_Max": 12.0,
+    "G_Angle_Min": -1.0,
+    "M_Angle_Max": 7.0,
+    "M_Angle_Min": -1.0,
+
+    "Energy_M_Angle_Min": 1.25,         // M2,G連動駆動時のM2角度の最小値
+    "Energy_Min_for_M_Angle": 100.0,    // M2角度の最大値を決めるエネルギー最小値(eV)
+
+    "G_Speed_Max": 10000,
+    "G_Speed_Min": 1,
+
+    "hc": 12398.52,                     // λ(Å) = hc / Energy(eV)
+    "K0": 90.0,                         // High Energy (Low Energy: 89.99905425)
+
+    "LG": 400.0,
+    "ThG0": 15.0,
+    "XG0": 103.527618041,
+    "LM": 400.0,
+    "ThM0": 15.0,
+    "XM0": 103.527618041,
+
+    "EPOffsetG": -4829,                 // 2025.11.7
+    "EPOffsetM": 127868,                // 2025.11.7
+
+    "A2PFactorG": -25000,
+    "A2PFactorM": -25000,
+    "POffsetG": 0,
+    "POffsetM": 0
+  },
+
+  // ---- エンコーダのカウント値 (er4c の GetRawValue) から角度(度)への換算。erxc.json の Channels と同じ書き方 ----
+  //   Calc: 換算式。INPUT(カウント値) FACTOR OFFSET と数値、+ - * / ( ) が使える
+  //   Factor: 数値、または "0.002/3600" のような式の文字列   Format: 換算値の書式 (%.8f など)
+  //   OFFSET の値は回折格子ごとに gratings の GEncoderOffset / M2EncoderOffset に書く
+  "channels": {
+    "G": {
+      "Calc": "(INPUT - OFFSET) * FACTOR",
+      "Factor": "-0.002/3600.0",
+      "Format": "%.8f"
+    },
+    "M2": {
+      "Calc": "(INPUT - OFFSET) * FACTOR",
+      "Factor": "-0.002/3600.0",
+      "Format": "%.8f"
+    }
+  },
+
+  // ---- グレーティング毎の定数 (並び順 = ListLinesValue の順。先頭が既定) ----
+  //   mono.Config コマンド (設定ツール mono_config) でも書き換えられる
+  //   N0: 1mmあたりの線の本数  AOffsetG/M: パルス計算時の角度オフセット
+  //   rA: Gから0次光の焦点までの距離(m, 負)  rB: Gから出射スリットまでの距離(m, 正)  n20: defocusパラメータ
+  //   GxPosition: そのグレーティングを選ぶ GrX のパルス位置 (位置名 = グレーティング名)
+  //   GEncoderOffset / M2EncoderOffset: G / M2 のエンコーダ換算式の OFFSET
+  "gratings": {
+    "G800H": { "N0": 800.411, "AOffsetG": 0, "AOffsetM": 0, "rA": -9.70350852, "rB": 9.80798, "n20": -162155.26449, "GxPosition": -17870, "GEncoderOffset": -50859.7, "M2EncoderOffset": 1280651.5 },
+    "G800L": { "N0": 800.827, "AOffsetG": 0, "AOffsetM": 0, "rA": -9.70350852, "rB": 9.80798, "n20": -162155.26449, "GxPosition": -27870, "GEncoderOffset": -50859.7, "M2EncoderOffset": 1280651.5 },
+    "G300H": { "N0": 300.371, "AOffsetG": 0, "AOffsetM": 0, "rA": -9.70350852, "rB": 9.80798, "n20": -60813, "GxPosition": 27130, "GEncoderOffset": -87703.854, "M2EncoderOffset": 1280651.5 },
+    "G300L": { "N0": 300.442, "AOffsetG": 0, "AOffsetM": 0, "rA": -9.70350852, "rB": 9.80798, "n20": -60813, "GxPosition": 17130, "GEncoderOffset": -87703.854, "M2EncoderOffset": 1280651.5 }
+  }
+}

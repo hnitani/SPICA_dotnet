@@ -1,0 +1,88 @@
+# SPICA.NET
+
+STARS のサーバー、クライアント、ライブラリ、ツールを .NET でまとめたソリューションです。
+下の表は、ソリューション(`SPICA_dotnet.slnx`)のフォルダごとにプロジェクトを並べたものです。
+マニュアルがあるプロジェクトは、プロジェクト名からリンクしています。
+
+### SPICAについて
+
+SPICA (STARS Protocol Interface for Client Applications)は、従来Perlで書かれていたSTARS のサーバー、クライアント、ライブラリ、ツール等を異なる環境で再構成しつつ、不具合の修正や機能の追加をしたものです。
+移植元のPerl版STARSの情報は [STARS](https://stars.kek.jp/) を参照してください。
+
+## プロジェクト一覧
+
+### Core(サーバーと基本クライアント)
+
+| プロジェクト | 説明 |
+|---|---|
+| [kernel](kernel/README.md) | STARS サーバー。ノード間のメッセージを中継します。manager と syslogger の機能も内蔵しています |
+| [manager](manager/README.md) | 他のノードからの指示で、クライアントプログラムを起動・停止するクライアント |
+| [syslogger](syslogger/README.md) | サーバーから受信したメッセージを、日付ごとのテキストファイルに記録するクライアント |
+
+### Client(装置を組み合わせて制御するクライアント)
+
+| プロジェクト | 説明 |
+|---|---|
+| [mono](mono/README.md) | 回折格子分光器(モノクロメータ)を制御するクライアント。使う前にマニュアルの安全に関する注意を読んでください |
+
+### Driver(装置ごとの常駐クライアント)
+
+| プロジェクト | 説明 |
+|---|---|
+| [erxc](erxc/README.md) | ツジ電子のエンコーダカウンタ ER4C / ER2C シリーズ |
+| [nctx](nctx/README.md) | ツジ電子のカウンタ NCT08 / CT08〜CT64 |
+| [pm16c04](pm16c04/README.md) | ツジ電子のパルスモータコントローラ PM16C-04 / 04S / 04X |
+| [pm16c16](pm16c16/README.md) | ツジ電子の 16 軸パルスモータコントローラ PM16C-16 / PM16C-16A |
+
+### Emulator(装置なしで試すための仮想装置)
+
+| プロジェクト | 説明 |
+|---|---|
+| [ctxx01f_sim](Emulator/ctxx01f_sim/README.md) | 仮想のカウンタ・タイマ CT08-01F 〜 CT64-01F(nctx 用) |
+| [er4c_sim](Emulator/er4c_sim/README.md) | 仮想のエンコーダカウンタ ER4C-04A / ER2C-04A(erxc 用) |
+| [pm16c04_sim](Emulator/pm16c04_sim/README.md) | 仮想の PM16C-04 シリーズ(pm16c04 用) |
+| [pm16c16_sim](Emulator/pm16c16_sim/README.md) | 仮想の PM16C-16 / PM16C-16A(pm16c16 用) |
+
+### Lib(ライブラリ)
+
+| プロジェクト | 説明 |
+|---|---|
+| Lib_STARS | STARS サーバーとの通信、軸・カウンタのノードの操作、1 軸スキャン、NPort などを介した TCP 通信を行う共通ライブラリ |
+
+### Tool(コマンドラインツール)
+
+| プロジェクト | 説明 |
+|---|---|
+| [managercfg2json](managercfg2json/README.md) | Perl 版 manager の `manager.cfg` を `manager.json` に変換します |
+
+### ToolGUI(Windows 用の設定・操作画面)
+
+| プロジェクト | 説明 |
+|---|---|
+| erxc_config | erxc の各チャンネルの値を表示し、Offset / Factor / Average を書き換えます |
+| managercntrl | manager が管理するプログラムの状態を表示し、起動・停止・再起動を指示します |
+| mono_config | mono の回折格子の設定(`mono.json` の `gratings`)を書き換えます |
+
+### Application(アプリケーション)
+
+| プロジェクト | 説明 |
+|---|---|
+| SimpleScanApp | 軸とカウンタを操作し、1 軸スキャンのグラフ表示と CSV 保存を行う Windows アプリ |
+
+## ビルド
+
+.NET 10 SDK が必要です。
+
+```
+dotnet build SPICA_dotnet.slnx
+```
+
+ToolGUI のプロジェクトと SimpleScanApp は Windows Forms アプリ(`net10.0-windows`)で、Windows 用です。
+
+## ライセンス
+
+kernel、manager、syslogger、mono、erxc、nctx、pm16c04、pm16c16、Lib_STARS は Apache License 2.0 です。
+各プロジェクトのフォルダにある `LICENSE` と、`NOTICE` がある場合はそれも参照してください。
+
+`Logo` フォルダの STARS / SPICA のロゴは、このライセンスの対象外です。
+利用条件は [Logo/README.md](Logo/README.md) を参照してください。

@@ -1,0 +1,10 @@
+{
+  "STARS_IP": "127.0.0.1",
+  "STARS_Node": "Debugger",
+  "STARS_Port": 6057,
+  "STARS_Keyword": "stars",
+  "STARS_Keyfile": "",
+  "Logfile_Path": "D:\\Temp",
+  "MaxLogLengthLimit": 0,
+  "IgnoreWords": []
+}
