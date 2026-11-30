@@ -9,6 +9,8 @@ STARS のサーバー、クライアント、ライブラリ、ツールを .NET
 SPICA (STARS Protocol Interface for Client Applications)は、従来Perlで書かれていたSTARS のサーバー、クライアント、ライブラリ、ツール等を異なる環境で再構成しつつ、不具合の修正や機能の追加をしたものです。
 移植元のPerl版STARSの情報は [STARS](https://stars.kek.jp/) を参照してください。
 
+<img src="Logo/SPICA/SPICA_LOGO.png" alt="SPICA ロゴ" width="600">
+
 ## プロジェクト一覧
 
 ### Core(サーバーと基本クライアント)
