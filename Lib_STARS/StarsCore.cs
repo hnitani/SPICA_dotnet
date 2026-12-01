@@ -6,7 +6,7 @@ namespace Lib_STARS
     {
         /// <summary>返答を受け取り、"Er:" ではなかった。</summary>
         Success,
-        /// <summary>返答を受け取ったが "Er:" だった(またはノードが down)。</summary>
+        /// <summary>返答を受け取ったが "Er:" だった(引数の復唱に続く "Er:" を含む)、またはノードが down。</summary>
         Error,
         Timeout,
         Canceled,
@@ -411,14 +411,23 @@ namespace Lib_STARS
 
         sealed class PendingRequest
         {
-            public PendingRequest(string node, string command)
+            public PendingRequest(string node, string command, string sentParameters)
             {
                 Node = node;
                 Command = command;
+                SentParameters = sentParameters;
             }
 
             public string Node { get; }
             public string Command { get; }
+            public string SentParameters { get; }
+
+            // 返答は "@command Er: ..." のほか、引数を復唱した "@command 引数 Er: ..." の形もある。
+            public bool IsErrorReply(string parameters)
+            {
+                return parameters.StartsWith("Er:", StringComparison.Ordinal)
+                    || (SentParameters.Length > 0 && parameters.StartsWith(SentParameters + " Er:", StringComparison.Ordinal));
+            }
             public TaskCompletionSource<StarsReply> Completion { get; } = new TaskCompletionSource<StarsReply>(TaskCreationOptions.RunContinuationsAsynchronously);
         }
 
@@ -440,7 +449,10 @@ namespace Lib_STARS
             ThrowIfDisposed();
             if (!IsConnected) return new StarsReply(StarsReplyStatus.Disconnected);
 
-            var pending = new PendingRequest(node, "@" + command);
+            // message は "node command [引数]"。
+            int headLength = node.Length + 1 + command.Length;
+            string sentParameters = message.Length > headLength ? message.Substring(headLength + 1) : "";
+            var pending = new PendingRequest(node, "@" + command, sentParameters);
             lock (pendingLock)
             {
                 pendingRequests.Add(pending);
@@ -507,7 +519,7 @@ namespace Lib_STARS
                         replyMatched = true;
                         pendingRequests.Remove(p);
 
-                        var status = e.Parameters.StartsWith("Er:", StringComparison.Ordinal) ? StarsReplyStatus.Error : StarsReplyStatus.Success;
+                        var status = p.IsErrorReply(e.Parameters) ? StarsReplyStatus.Error : StarsReplyStatus.Success;
                         p.Completion.TrySetResult(new StarsReply(status, e.From, e.Command, e.Parameters, e.Message));
                     }
                 }

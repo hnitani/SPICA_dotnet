@@ -75,7 +75,8 @@ namespace Lib_STARS
             }
         }
 
-        // 小数点以下の桁数つきで拒否された場合は、整数に切り捨てた値で再試行する。
+        // 小数点以下の桁数つきの値が受け付けられない場合は、整数に切り捨てた値で再試行する。
+        // Busy や範囲外などの拒否では、別の位置へ動かしてしまわないよう再試行しない。
         async Task SendValueCommandAsync(string command, decimal value, CancellationToken cancellationToken)
         {
             string formatted = FormatValue(value);
@@ -85,7 +86,7 @@ namespace Lib_STARS
             {
                 await RequestAsync(command, formatted, cancellationToken: cancellationToken).ConfigureAwait(false);
             }
-            catch (StarsCommandException ex) when (ex.Reply?.Status == StarsReplyStatus.Error && formatted != truncated)
+            catch (StarsCommandException ex) when (formatted != truncated && ex.Reply?.Status == StarsReplyStatus.Error && ex.Reply.Parameters.Contains("Er: Bad", StringComparison.Ordinal))
             {
                 await RequestAsync(command, truncated, cancellationToken: cancellationToken).ConfigureAwait(false);
             }
@@ -239,12 +240,13 @@ namespace Lib_STARS
             return Math.Truncate(seconds * 1000000).ToString(CultureInfo.InvariantCulture);
         }
 
-        void SendCountSetup(decimal timeSeconds)
+        // 計数が始まらないまま完了を待ち続けないよう、各コマンドの返答を確認する。
+        async Task StartCountAsync(decimal timeSeconds, CancellationToken cancellationToken)
         {
-            SendOrThrow("SetStopMode T");
-            SendOrThrow($"SetTimerPreset {ToMicroseconds(timeSeconds)}");
-            SendOrThrow("CounterReset");
-            SendOrThrow("CountStart");
+            await RequestAsync("SetStopMode", "T", cancellationToken: cancellationToken).ConfigureAwait(false);
+            await RequestAsync("SetTimerPreset", ToMicroseconds(timeSeconds), cancellationToken: cancellationToken).ConfigureAwait(false);
+            await RequestAsync("CounterReset", cancellationToken: cancellationToken).ConfigureAwait(false);
+            await RequestAsync("CountStart", cancellationToken: cancellationToken).ConfigureAwait(false);
         }
 
         /// <summary>タイマーモードで計数する。wait が true なら完了を待って結果を読み出す(timeoutMs 経過で TimeoutException)。</summary>
@@ -254,7 +256,7 @@ namespace Lib_STARS
             var finish = ArmFinish();
             lock (valueLock) { lastDwell = timeSeconds; }
 
-            SendCountSetup(timeSeconds);
+            await StartCountAsync(timeSeconds, cancellationToken).ConfigureAwait(false);
 
             if (wait)
             {
@@ -268,8 +270,8 @@ namespace Lib_STARS
             ThrowIfDisposed();
             var finish = ArmFinish();
 
-            SendOrThrow("CounterReset");
-            SendOrThrow("CountStart");
+            await RequestAsync("CounterReset", cancellationToken: cancellationToken).ConfigureAwait(false);
+            await RequestAsync("CountStart", cancellationToken: cancellationToken).ConfigureAwait(false);
 
             if (wait)
             {
@@ -285,7 +287,7 @@ namespace Lib_STARS
             var finish = ArmFinish();
             lock (valueLock) { lastDwell = timeSeconds; }
 
-            SendCountSetup(timeSeconds);
+            await StartCountAsync(timeSeconds, cancellationToken).ConfigureAwait(false);
 
             await WaitForFinishAsync(finish, timeoutMs, cancellationToken).ConfigureAwait(false);
 
