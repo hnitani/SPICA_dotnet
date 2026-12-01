@@ -1,0 +1,81 @@
+@* スキャン結果の折れ線グラフ。外部のライブラリを使わず SVG で描く(所内 LAN だけでも表示できる)。 *@
+
+<svg class="chart" viewBox="0 0 @Width @Height" role="img" aria-label="Scan result">
+    <rect x="@Left" y="@Top" width="@PlotWidth" height="@PlotHeight" class="frame" />
+
+    @for (int i = 0; i <= Ticks; i++)
+    {
+        double xValue = minX + (maxX - minX) * i / Ticks;
+        double yValue = minY + (maxY - minY) * i / Ticks;
+        double px = X(xValue);
+        double py = Y(yValue);
+
+        <line x1="@N(px)" y1="@Top" x2="@N(px)" y2="@(Top + PlotHeight)" class="grid" />
+        <line x1="@Left" y1="@N(py)" x2="@(Left + PlotWidth)" y2="@N(py)" class="grid" />
+        @if (Points.Count > 0)
+        {
+            @((MarkupString)$"<text x=\"{N(px)}\" y=\"{Top + PlotHeight + 18}\" text-anchor=\"middle\">{Label(xValue)}</text>")
+            @((MarkupString)$"<text x=\"{Left - 6}\" y=\"{N(py + 4)}\" text-anchor=\"end\">{Label(yValue)}</text>")
+        }
+    }
+
+    @if (Points.Count > 0)
+    {
+        <polyline points="@polyline" class="series" />
+        @if (Points.Count <= 200)
+        {
+            @foreach (var p in Points)
+            {
+                <circle cx="@N(X(p.X))" cy="@N(Y(p.Y))" r="3" class="marker">
+                    <title>@($"{Label(p.X)}, {Label(p.Y)}")</title>
+                </circle>
+            }
+        }
+    }
+
+    @((MarkupString)$"<text x=\"{Left + PlotWidth / 2}\" y=\"{Height - 6}\" text-anchor=\"middle\">Position</text>")
+    @((MarkupString)$"<text transform=\"translate(14 {Top + PlotHeight / 2}) rotate(-90)\" text-anchor=\"middle\">{System.Net.WebUtility.HtmlEncode(YTitle)}</text>")
+</svg>
+
+@code {
+    const int Width = 720;
+    const int Height = 380;
+    const int Left = 80;
+    const int Top = 12;
+    const int PlotWidth = Width - Left - 24;
+    const int PlotHeight = Height - Top - 48;
+    const int Ticks = 5;
+    // 点が非常に多いときは間引いて描く(CSV には全点が出る)。
+    const int MaxDrawn = 2000;
+
+    [Parameter, EditorRequired] public IReadOnlyList<(double X, double Y)> Points { get; set; } = Array.Empty<(double, double)>();
+    [Parameter] public string YTitle { get; set; } = "Count";
+
+    double minX, maxX, minY, maxY;
+    string polyline = "";
+
+    protected override void OnParametersSet()
+    {
+        (minX, maxX) = Range(Points.Select(p => p.X));
+        (minY, maxY) = Range(Points.Select(p => p.Y));
+
+        int stride = Math.Max(1, (Points.Count + MaxDrawn - 1) / MaxDrawn);
+        polyline = string.Join(" ", Points.Where((_, i) => i % stride == 0 || i == Points.Count - 1).Select(p => $"{N(X(p.X))},{N(Y(p.Y))}"));
+    }
+
+    static (double, double) Range(IEnumerable<double> values)
+    {
+        var list = values.ToList();
+        if (list.Count == 0) return (0, 1);
+
+        double min = list.Min();
+        double max = list.Max();
+        return min == max ? (min - 1, max + 1) : (min, max);
+    }
+
+    double X(double value) => Left + (value - minX) / (maxX - minX) * PlotWidth;
+    double Y(double value) => Top + PlotHeight - (value - minY) / (maxY - minY) * PlotHeight;
+
+    static string N(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
+    static string Label(double value) => value.ToString("G6", CultureInfo.InvariantCulture);
+}

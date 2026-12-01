@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <ResourcePreloader />
+    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="stylesheet" href="@Assets["SimpleScanWebApp.styles.css"]" />
+    <ImportMap />
+    <HeadOutlet @rendermode="PageMode" />
+</head>
+
+<body>
+    <Routes @rendermode="PageMode" />
+    <ReconnectModal />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>
+
+@code {
+    // ブラウザの保存領域(表示名)を使うため、事前レンダリングはしない。
+    static readonly Microsoft.AspNetCore.Components.Web.InteractiveServerRenderMode PageMode = new(prerender: false);
+}

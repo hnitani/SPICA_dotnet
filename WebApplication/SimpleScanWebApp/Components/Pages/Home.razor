@@ -1,0 +1,299 @@
+﻿@page "/"
+@implements IDisposable
+@inject ScanStation Station
+@inject ControlLock Control
+@inject UserSession Me
+
+<PageTitle>Simple scanner</PageTitle>
+
+<header>
+    <h1>Simple scanner</h1>
+    <ControlBar />
+</header>
+
+<div class="status @(s.MessageIsError ? "error" : "")" role="status">@s.Message</div>
+
+<main>
+    <div class="column">
+        <section>
+            <h2>STARS Connection <span id="connection-status" class="badge @(s.Ui.ConnectButtonText == "Disconnect" ? "on" : "")">@s.ConnectionStatus</span></h2>
+            <div class="row">
+                <label>Address <input id="host" @bind="host" disabled="@Off(s.Ui.ConnectionFieldsEnabled)" /></label>
+                <label>Port <input id="port" type="number" class="short" min="1" max="65535" @bind="port" disabled="@Off(s.Ui.ConnectionFieldsEnabled)" /></label>
+                <label>Node <input id="node" class="short" @bind="node" disabled="@Off(s.Ui.ConnectionFieldsEnabled)" /></label>
+            </div>
+            <div class="row">
+                <label class="check"><input type="checkbox" @bind="useKeyWord" @bind:after="() => keyInput = string.Empty" disabled="@Off(s.Ui.ConnectionFieldsEnabled)" /> UseKeyword</label>
+                @if (useKeyWord)
+                {
+                    <label>Keyword <input id="keyword" type="password" autocomplete="off" @bind="keyInput" placeholder="(保存済みを使う)" disabled="@Off(s.Ui.ConnectionFieldsEnabled)" /></label>
+                }
+                else
+                {
+                    <label title="サーバーの keys フォルダに置いたファイル">
+                        Keyfile
+                        <select @bind="keyInput" disabled="@Off(s.Ui.ConnectionFieldsEnabled)">
+                            <option value="">(保存済みを使う)</option>
+                            @foreach (var file in Station.KeyFiles())
+                            {
+                                <option value="@file">@file</option>
+                            }
+                        </select>
+                    </label>
+                }
+                <button id="connect" type="button" disabled="@Off(s.Ui.ConnectButtonEnabled)" @onclick="ToggleConnectionAsync">@s.Ui.ConnectButtonText</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Device Select</h2>
+            <div class="row">
+                <span class="title">Axis</span>
+                <label>
+                    Parent Node
+                    <select id="axis-parent" value="@s.Devices.AxisParentNode" disabled="@Off(s.Ui.AxisSelectionEnabled)" @onchange="e => Station.SelectAxisParentAsync(Me.Id, Text(e))">
+                        @foreach (var name in s.Nodes)
+                        {
+                            <option value="@name" selected="@(name == s.Devices.AxisParentNode)">@name</option>
+                        }
+                    </select>
+                </label>
+                <label class="check">
+                    <input type="radio" name="child-mode" checked="@s.Devices.AxisChildFromList" disabled="@Off(s.Ui.AxisSelectionEnabled)" @onchange="() => Input(x => x.Devices.AxisChildFromList = true)" /> 一覧
+                </label>
+                <label class="check">
+                    <input type="radio" name="child-mode" checked="@(!s.Devices.AxisChildFromList)" disabled="@Off(s.Ui.AxisSelectionEnabled)" @onchange="() => Input(x => x.Devices.AxisChildFromList = false)" /> 手入力
+                </label>
+                <label>
+                    Child Node
+                    @if (s.Devices.AxisChildFromList)
+                    {
+                        <select id="axis-child" value="@s.Devices.AxisChildNode" disabled="@Off(s.Ui.AxisSelectionEnabled)" @onchange="e => Input(x => x.Devices.AxisChildNode = Text(e))">
+                            @foreach (var name in s.AxisChildren)
+                            {
+                                <option value="@name" selected="@(name == s.Devices.AxisChildNode)">@name</option>
+                            }
+                        </select>
+                    }
+                    else
+                    {
+                        <input class="short" value="@s.Devices.AxisChildManual" disabled="@Off(s.Ui.AxisSelectionEnabled)" @onchange="e => Input(x => x.Devices.AxisChildManual = Text(e))" />
+                    }
+                </label>
+                <label>Decimal places <input id="decimals" type="number" class="tiny" min="0" max="10" value="@s.Devices.DecimalPlaces" disabled="@Off(s.Ui.AxisSelectionEnabled)" @onchange="e => Number(e, (x, v) => x.Devices.DecimalPlaces = (int)Math.Clamp(v, 0, 10))" /></label>
+                <button id="axis-set" type="button" disabled="@Off(s.Ui.AxisSetButtonEnabled)" @onclick="() => Station.ToggleAxisAsync(Me.Id)">@s.Ui.AxisSetButtonText</button>
+            </div>
+            <div class="row">
+                <span class="title">Counter</span>
+                <label>
+                    Node
+                    <select id="counter-node" value="@s.Devices.CounterNode" disabled="@Off(s.Ui.CounterSelectionEnabled)" @onchange="e => Input(x => x.Devices.CounterNode = Text(e))">
+                        @foreach (var name in s.Nodes)
+                        {
+                            <option value="@name" selected="@(name == s.Devices.CounterNode)">@name</option>
+                        }
+                    </select>
+                </label>
+                <button id="counter-set" type="button" disabled="@Off(s.Ui.CounterSetButtonEnabled)" @onclick="() => Station.ToggleCounterAsync(Me.Id)">@s.Ui.CounterSetButtonText</button>
+                <button id="refresh" type="button" disabled="@Off(s.Ui.RefreshEnabled)" @onclick="() => Station.RefreshNodesAsync(Me.Id)">Refresh</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Axis Control <small>@s.AxisNode</small></h2>
+            <div class="row">
+                <span class="title">Present Value</span>
+                <output id="axis-value">@s.AxisValue?.ToString(CultureInfo.InvariantCulture)</output>
+                <span class="badge @(s.AxisBusy ? "busy" : "")">@(s.AxisNode == null ? "-" : s.AxisBusy ? "Busy" : "Ready")</span>
+            </div>
+            <div class="row">
+                <input id="abs" type="number" step="@PositionStep" value="@D(s.Manual.AbsPosition)" disabled="@Off(s.Ui.AxisControlEnabled && s.Ui.AxisMoveEnabled)" @onchange="e => Number(e, (x, v) => x.Manual.AbsPosition = v)" />
+                <button id="move-abs" type="button" disabled="@Off(s.Ui.AxisControlEnabled && s.Ui.AxisMoveEnabled)" @onclick="() => Station.MoveAbsAsync(Me.Id)">ABS</button>
+            </div>
+            <div class="row">
+                <button type="button" disabled="@Off(s.Ui.AxisControlEnabled && s.Ui.AxisMoveEnabled)" @onclick="() => Station.MoveRelAsync(Me.Id, -1)">CCW</button>
+                <input type="number" step="@PositionStep" value="@D(s.Manual.RelStep)" disabled="@Off(s.Ui.AxisControlEnabled && s.Ui.AxisMoveEnabled)" @onchange="e => Number(e, (x, v) => x.Manual.RelStep = v)" />
+                <button type="button" disabled="@Off(s.Ui.AxisControlEnabled && s.Ui.AxisMoveEnabled)" @onclick="() => Station.MoveRelAsync(Me.Id, 1)">CW</button>
+                <button id="axis-stop" type="button" class="stop" disabled="@Off(s.Ui.AxisStopEnabled)" @onclick="() => Station.StopAxis(Me.Id)">Stop</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Counter Control <small>@s.CounterNode</small></h2>
+            <div class="row">
+                <label>Time (s) <input type="number" class="short" step="0.1" min="0.01" value="@D(s.Manual.CountDwell)" disabled="@Off(s.Ui.CounterControlEnabled && s.Ui.CounterCountEnabled)" @onchange="e => Number(e, (x, v) => x.Manual.CountDwell = v)" /></label>
+                <button id="count" type="button" disabled="@Off(s.Ui.CounterControlEnabled && s.Ui.CounterCountEnabled)" @onclick="() => Station.CountAsync(Me.Id)">Count</button>
+                <button type="button" disabled="@Off(s.Ui.CounterControlEnabled && s.Ui.CounterCountEnabled)" @onclick="() => Station.CountOffsetAsync(Me.Id)">Offset count</button>
+                <button type="button" class="stop" disabled="@Off(s.Ui.CounterStopEnabled)" @onclick="() => Station.StopCounter(Me.Id)">Stop</button>
+                <span class="badge @(s.CounterBusy ? "busy" : "")">@(s.CounterNode == null ? "-" : s.CounterBusy ? "Busy" : "Ready")</span>
+            </div>
+            @if (s.Channels > 0)
+            {
+                @* 表示の切り替えは見ている人ごと(モニタリング中でも変えられる) *@
+                <div class="row">
+                    <label class="check"><input type="checkbox" @bind="showNet" /> Net を表示</label>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Ch.</th>@for (int i = 0; i < s.Channels; i++) { <th>@i.ToString("00")</th> }</tr>
+                        <tr><th>Count</th>@for (int i = 0; i < s.Channels; i++) { <td>@At(showNet ? s.NetPulse : s.Pulse, i)</td> }</tr>
+                        <tr><th>Offset /s</th>@for (int i = 0; i < s.Channels; i++) { <td>@At(s.Offset, i)</td> }</tr>
+                    </table>
+                </div>
+            }
+        </section>
+    </div>
+
+    <div class="column wide">
+        <section>
+            <h2>1-Axis Scan <span id="scan-status" class="badge @(s.Ui.ScanStopEnabled ? "busy" : "")">@s.ScanStatus</span></h2>
+            <div class="row">
+                <label>Start <input id="scan-start" type="number" class="short" step="@PositionStep" value="@D(s.Scan.Start)" disabled="@ScanInputOff" @onchange="e => Number(e, (x, v) => x.Scan.Start = v)" /></label>
+                <label>End <input id="scan-end" type="number" class="short" step="@PositionStep" value="@D(s.Scan.End)" disabled="@ScanInputOff" @onchange="e => Number(e, (x, v) => x.Scan.End = v)" /></label>
+                <label>Step <input id="scan-step" type="number" class="short" step="@PositionStep" value="@D(s.Scan.Step)" disabled="@ScanInputOff" @onchange="e => Number(e, (x, v) => x.Scan.Step = v)" /></label>
+                <label>Dwell (s) <input id="scan-dwell" type="number" class="short" step="0.1" min="0.01" value="@D(s.Scan.Dwell)" disabled="@ScanInputOff" @onchange="e => Number(e, (x, v) => x.Scan.Dwell = v)" /></label>
+                <label>Backlash (steps) <input type="number" class="tiny" min="0" value="@s.Scan.Backlash" disabled="@ScanInputOff" @onchange="e => Number(e, (x, v) => x.Scan.Backlash = (int)Math.Clamp(v, 0, 100))" /></label>
+            </div>
+            <div class="row">
+                <button id="scan" type="button" class="primary" disabled="@Off(s.Ui.ScanGroupEnabled && s.Ui.ScanButtonEnabled)" @onclick="() => Station.StartScan(Me.Id)">Scan</button>
+                <button id="scan-stop" type="button" class="stop" disabled="@Off(s.Ui.ScanStopEnabled)" @onclick="() => Station.StopScan(Me.Id)">Stop</button>
+                <label>
+                    Counter ch.
+                    <select id="plot-channel" @bind="plotChannel">
+                        @for (int i = 0; i < PlotChannels; i++)
+                        {
+                            <option value="@i">Ch.@i.ToString("00")</option>
+                        }
+                    </select>
+                </label>
+                <label class="check"><input type="checkbox" @bind="plotNet" /> Net</label>
+                @if (s.Ui.SaveCsvEnabled)
+                {
+                    <a id="save-csv" class="button" href="scan.csv" download>Save CSV</a>
+                }
+                <span class="hint">@s.Results.Count points</span>
+            </div>
+            <ScanChart Points="PlotPoints()" YTitle="@(plotNet ? "Net count" : "Count")" />
+        </section>
+
+        <section>
+            <h2>Log</h2>
+            <ul class="log">
+                @foreach (var line in s.Log)
+                {
+                    <li>@line</li>
+                }
+            </ul>
+        </section>
+    </div>
+</main>
+
+@code {
+    StationSnapshot s = default!;
+
+    // 接続の入力は、操作者が編集している間はこの画面だけの値。
+    string host = "";
+    int port;
+    string node = "";
+    bool useKeyWord;
+    string keyInput = "";
+
+    int plotChannel;
+    bool plotNet;
+    bool showNet = true;
+    bool wasOperator;
+
+    bool IsOperator => Control.IsHolder(Me.Id);
+
+    protected override void OnInitialized()
+    {
+        Station.Changed += OnStationChanged;
+        Control.Changed += OnStationChanged;
+
+        s = Station.Snapshot();
+        CopyConnection();
+        plotChannel = s.Scan.Channel;
+        plotNet = s.Scan.ShowNet;
+        showNet = s.Manual.ShowNet;
+    }
+
+    void CopyConnection()
+    {
+        host = s.Host;
+        port = s.Port;
+        node = s.NodeName;
+        useKeyWord = s.UseKeyWord;
+        keyInput = "";
+    }
+
+    void OnStationChanged() => _ = InvokeAsync(() =>
+    {
+        Refresh();
+        StateHasChanged();
+    });
+
+    void Refresh()
+    {
+        s = Station.Snapshot();
+
+        // モニタリング中は保存されている接続先を表示する。操作権を得た時点でも読み直す。
+        if (!IsOperator || !wasOperator) CopyConnection();
+        wasOperator = IsOperator;
+    }
+
+    bool Off(bool enabled) => !IsOperator || !enabled;
+    bool ScanInputOff => Off(s.Ui.ScanGroupEnabled && s.Ui.ScanInputsEnabled);
+
+    string PositionStep => s.AxisDecimals is int decimals && decimals > 0 ? "0." + new string('0', decimals - 1) + "1" : s.AxisDecimals == 0 ? "1" : "any";
+
+    static string D(decimal value) => value.ToString(CultureInfo.InvariantCulture);
+    static string Text(ChangeEventArgs e) => e.Value?.ToString() ?? "";
+    static string At<T>(IReadOnlyList<T> list, int index) => index < list.Count ? string.Format(CultureInfo.InvariantCulture, "{0:0.###}", list[index]) : "";
+
+    void Input(Action<AppSettings> change) => Station.UpdateInputs(Me.Id, change);
+
+    void Number(ChangeEventArgs e, Action<AppSettings, decimal> change)
+    {
+        if (decimal.TryParse(Text(e), NumberStyles.Float, CultureInfo.InvariantCulture, out decimal value))
+        {
+            Input(x => change(x, value));
+        }
+    }
+
+    async Task ToggleConnectionAsync()
+    {
+        if (s.Ui.ConnectButtonText == "Disconnect")
+        {
+            Station.Disconnect(Me.Id);
+        }
+        else
+        {
+            var request = new ConnectionRequest(host, port, node, useKeyWord, keyInput);
+            keyInput = "";
+            await Station.ConnectAsync(Me.Id, request);
+        }
+    }
+
+    // チャンネル数は、カウンター未設定でも結果が残っていれば結果から分かる。
+    int PlotChannels => s.Channels > 0 ? s.Channels : s.Results.Count > 0 ? s.Results[0].Count.Count : 0;
+
+    IReadOnlyList<(double X, double Y)> PlotPoints()
+    {
+        var points = new List<(double, double)>(s.Results.Count);
+        foreach (var result in s.Results)
+        {
+            var values = plotNet ? result.NetCount : result.Count;
+            if (plotChannel >= 0 && plotChannel < values.Count)
+            {
+                points.Add(((double)result.Position, values[plotChannel]));
+            }
+        }
+        return points;
+    }
+
+    public void Dispose()
+    {
+        Station.Changed -= OnStationChanged;
+        Control.Changed -= OnStationChanged;
+    }
+}

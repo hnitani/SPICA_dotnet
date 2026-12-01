@@ -81,6 +81,9 @@
     <File Path="NOTICE" />
     <File Path="README.md" />
   </Folder>
+  <Folder Name="/WebApplication/">
+    <Project Path="WebApplication/SimpleScanWebApp/SimpleScanWebApp.csproj" />
+  </Folder>
   <Folder Name="/Tool/">
     <Project Path="managercfg2json/managercfg2json.csproj" />
   </Folder>

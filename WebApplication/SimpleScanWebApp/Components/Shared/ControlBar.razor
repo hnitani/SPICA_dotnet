@@ -1,0 +1,137 @@
+@* 操作権の表示と切り替え。取得はいつでもできる(他の人が持っているときは確認を 1 回はさむ)。 *@
+@implements IDisposable
+@inject ControlLock Control
+@inject UserSession Me
+@inject ProtectedLocalStorage Storage
+
+<div class="control-bar @(IsMine ? "mine" : "monitor")">
+    <div class="who">
+        <strong>@(IsMine ? "あなたが操作中" : "モニタリング中")</strong>
+        <span>
+            @if (Control.Holder is { } holder)
+            {
+                @($"操作者: {holder.Name}{(IsMine ? "(あなた)" : "")}")
+            }
+            else
+            {
+                @("操作者はいません")
+            }
+        </span>
+    </div>
+
+    <label>
+        表示名
+        <input id="user-name" maxlength="20" value="@Me.Name" @onchange="SetNameAsync" placeholder="名前を入力" />
+    </label>
+
+    @if (IsMine)
+    {
+        <button id="release-control" type="button" @onclick="Release">操作権を解放</button>
+    }
+    else if (confirming && Control.Holder is { } current)
+    {
+        <span class="confirm">
+            @current.Name さんから引き継ぎますか?
+            <button id="confirm-take" type="button" class="primary" @onclick="Take">引き継ぐ</button>
+            <button type="button" @onclick="() => confirming = false">やめる</button>
+        </span>
+    }
+    else
+    {
+        <button id="take-control" type="button" class="primary" disabled="@(Me.Name == "")" @onclick="Request">操作権を取得</button>
+        @if (Me.Name == "")
+        {
+            <span class="hint">表示名を入力すると取得できます</span>
+        }
+    }
+</div>
+
+@if (notice != null)
+{
+    <div class="notice" role="alert">
+        @notice
+        <button type="button" @onclick="() => notice = null">閉じる</button>
+    </div>
+}
+
+@code {
+    const string StorageKey = "simplescan.username";
+
+    bool confirming;
+    bool wasMine;
+    string? notice;
+
+    bool IsMine => Control.IsHolder(Me.Id);
+
+    protected override void OnInitialized()
+    {
+        Control.Changed += OnControlChanged;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+
+        try
+        {
+            var stored = await Storage.GetAsync<string>(StorageKey);
+            if (stored.Success && Me.Name == "")
+            {
+                Me.Name = stored.Value ?? "";
+                StateHasChanged();
+            }
+        }
+        catch (System.Security.Cryptography.CryptographicException)
+        {
+            // サーバーの鍵が変わったあとの古い保存値は読み捨てる。
+        }
+    }
+
+    void OnControlChanged()
+    {
+        _ = InvokeAsync(() =>
+        {
+            if (wasMine && !IsMine && Control.Holder is { } holder)
+            {
+                notice = $"{holder.Name} さんが操作権を引き継ぎました。";
+            }
+            wasMine = IsMine;
+            confirming = false;
+            StateHasChanged();
+        });
+    }
+
+    async Task SetNameAsync(ChangeEventArgs e)
+    {
+        Me.Name = (e.Value?.ToString() ?? "").Trim();
+        if (IsMine && Me.Name != "") Control.Take(Me.Id, Me.Name);
+        await Storage.SetAsync(StorageKey, Me.Name);
+    }
+
+    void Request()
+    {
+        if (Control.Holder == null)
+        {
+            Take();
+        }
+        else
+        {
+            confirming = true;
+        }
+    }
+
+    void Take()
+    {
+        if (Me.Name == "") return;
+        confirming = false;
+        notice = null;
+        Control.Take(Me.Id, Me.Name);
+    }
+
+    void Release() => Control.Release(Me.Id);
+
+    public void Dispose()
+    {
+        Control.Changed -= OnControlChanged;
+    }
+}

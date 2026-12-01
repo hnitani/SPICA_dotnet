@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Lib_STARS\Lib_STARS.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 画面に依存しない部分は Windows アプリ版(SimpleScanApp)と共有する -->
+    <Compile Include="..\..\SimpleScanApp\AppSettings.cs" Link="Shared\AppSettings.cs" />
+    <Compile Include="..\..\SimpleScanApp\ScanCsv.cs" Link="Shared\ScanCsv.cs" />
+    <Compile Include="..\..\SimpleScanApp\UiState.cs" Link="Shared\UiState.cs" />
+  </ItemGroup>
+
+</Project>
