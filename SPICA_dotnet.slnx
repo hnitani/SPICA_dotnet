@@ -13,6 +13,7 @@
   <Folder Name="/Driver/">
     <Project Path="erxc/erxc.csproj" />
     <Project Path="nctx/nctx.csproj" />
+    <Project Path="nd261/nd261.csproj" />
     <Project Path="pm16c04/pm16c04.csproj" />
     <Project Path="pm16c16/pm16c16.csproj" />
   </Folder>

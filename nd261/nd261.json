@@ -1,0 +1,25 @@
+{
+  // nd261 設定ファイル。--config で別のファイルを指定できる。
+  //
+  // トップレベルのキーがノード名 (nd261 など)。起動時に指定したノード名のものが使われる。
+  // "Common" は全ノード共通の既定値 (ノード側の値で上書きされる)。
+  //
+  //   StarsServer    STARS サーバのホスト (既定 localhost)
+  //   StarsPort      STARS サーバのポート (既定 6057)
+  //   StarsKey       キーファイル (既定 <ノード名>.key)
+  //   DeviceIpAddr   NPort の IP アドレス
+  //   DevicePort     NPort のポート番号 (既定 4001)
+  //   DeviceTimeout  装置応答の受信待ち上限(秒, 既定 2)。超えると Device error.
+  //   AverageCount   GetValue で装置から読んで平均する回数 (既定 1)
+  //   DigitNum       GetValue の小数点以下の桁数 (既定 4)
+  //   Invert         true にすると出力値の符号を反転する (既定 false)
+
+  "nd261": {
+    "StarsServer": "localhost",
+    "DeviceIpAddr": "192.168.11.160",
+    "DevicePort": 4001,
+    "AverageCount": 1,
+    "DigitNum": 4,
+    "Invert": false
+  }
+}

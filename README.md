@@ -33,6 +33,7 @@ SPICA (STARS Protocol Interface for Client Applications)は、従来Perlで書�
 |---|---|
 | [erxc](erxc/README.md) | ツジ電子のエンコーダカウンタ ER4C / ER2C シリーズ |
 | [nctx](nctx/README.md) | ツジ電子のカウンタ NCT08 / CT08〜CT64 |
+| [nd261](nd261/README.md) | HEIDENHAIN ND261 エンコーダ表示器 |
 | [pm16c04](pm16c04/README.md) | ツジ電子のパルスモータコントローラ PM16C-04 / 04S / 04X |
 | [pm16c16](pm16c16/README.md) | ツジ電子の 16 軸パルスモータコントローラ PM16C-16 / PM16C-16A |
 
