@@ -69,23 +69,16 @@ SPICA (STARS Protocol Interface for Client Applications)は、従来Perlで書�
 
 | プロジェクト | 説明 |
 |---|---|
-| SimpleScanApp | 軸とカウンタを操作し、1 軸スキャンのグラフ表示と CSV 保存を行う Windows アプリ |
+| [SimpleScanApp](SimpleScanApp/README.md) | 軸とカウンタを操作し、1 軸スキャンのグラフ表示と CSV 保存を行う Windows アプリ |
 
 ### WebApplication(Web アプリケーション)
 
 | プロジェクト | 説明 |
 |---|---|
-| WebApplication/SimpleScanWebApp | SimpleScanApp の Web 版(Blazor Server)。複数の端末から閲覧でき、操作できるのは操作権を持つ 1 人だけ |
+| [WebApplication/SimpleScanWebApp](WebApplication/SimpleScanWebApp/README.md) | SimpleScanApp の Web 版(Blazor Server)。複数の端末から閲覧でき、操作できるのは操作権を持つ 1 人だけ |
 
-所内 LAN に公開して起動するには次を実行し、各端末から `http://<サーバーPC>:5080` を開きます(待ち受けアドレスは `appsettings.json` の `Urls`)。
-
-```
-dotnet run -c Release --project WebApplication/SimpleScanWebApp --launch-profile lan
-```
-
-利用者の認証はありません(表示名の入力だけです)。信頼できるネットワークの中だけで使ってください。
-Keyfile を使う場合は、実行ファイルのフォルダの `keys` フォルダに置いて画面で選びます。
-接続先などの設定は、Keyword も含めて実行ファイルのフォルダの `SimpleScanWebApp.settings.json` に平文で保存されます。
+利用者の認証はありません。信頼できるネットワークの中だけで使ってください。
+起動方法と操作はマニュアルを参照してください。
 
 ## ビルド
 
