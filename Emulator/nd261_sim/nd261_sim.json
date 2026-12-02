@@ -1,0 +1,22 @@
+{
+  // nd261_sim (仮想の HEIDENHAIN ND261 / ND281) の設定ファイル。--config で別のファイルを指定できる。
+  // すべて省略でき、下の値が既定値。
+  //
+  //   ListenAddress  待ち受ける IP アドレス。"0.0.0.0" にすると他のマシンからも接続できる
+  //   Port           待ち受けるポート (--port が優先)。NPort の既定は 4001
+  //   InitialValue   起動時の測定値
+  //   Rate           測定値の変化の速さ (単位/秒。負も可。0 は変化しない)
+  //   Decimals       小数点以下の桁数 (0〜6)
+  //   Unit           単位。"mm" / "inch" / "fault" (fault は異常を示す ?)
+  //   Sorting        判定。"<" ">" "=" "?" または " "
+  //   Series         測定の種類。"S" (MIN) "A" (ACTL) "G" (MAX) "D" (DIFF) または " "
+
+  "ListenAddress": "127.0.0.1",
+  "Port": 4001,
+  "InitialValue": 0,
+  "Rate": 0,
+  "Decimals": 4,
+  "Unit": "mm",
+  "Sorting": "=",
+  "Series": "A"
+}

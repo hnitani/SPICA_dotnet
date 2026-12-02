@@ -43,6 +43,7 @@ SPICA (STARS Protocol Interface for Client Applications)は、従来Perlで書�
 |---|---|
 | [ctxx01f_sim](Emulator/ctxx01f_sim/README.md) | 仮想のカウンタ・タイマ CT08-01F 〜 CT64-01F(nctx 用) |
 | [er4c_sim](Emulator/er4c_sim/README.md) | 仮想のエンコーダカウンタ ER4C-04A / ER2C-04A(erxc 用) |
+| [nd261_sim](Emulator/nd261_sim/README.md) | 仮想の HEIDENHAIN ND261 / ND281 エンコーダ表示器(nd261 用) |
 | [pm16c04_sim](Emulator/pm16c04_sim/README.md) | 仮想の PM16C-04 シリーズ(pm16c04 用) |
 | [pm16c16_sim](Emulator/pm16c16_sim/README.md) | 仮想の PM16C-16 / PM16C-16A(pm16c16 用) |
 

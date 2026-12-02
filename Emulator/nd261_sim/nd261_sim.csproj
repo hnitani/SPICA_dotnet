@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>nd261_sim</AssemblyName>
+    <RootNamespace>Nd261Sim</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="nd261_sim.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 設定ファイルが無いときに書き出す雛形 -->
+    <EmbeddedResource Include="nd261_sim.json" LogicalName="nd261_sim.default.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="3.0.0" />
+  </ItemGroup>
+
+</Project>

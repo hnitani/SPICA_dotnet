@@ -20,6 +20,7 @@
   <Folder Name="/Emulator/">
     <Project Path="Emulator/ctxx01f_sim/ctxx01f_sim.csproj" />
     <Project Path="Emulator/er4c_sim/er4c_sim.csproj" />
+    <Project Path="Emulator/nd261_sim/nd261_sim.csproj" />
     <Project Path="Emulator/pm16c04_sim/pm16c04_sim.csproj" />
     <Project Path="Emulator/pm16c16_sim/pm16c16_sim.csproj" />
   </Folder>
