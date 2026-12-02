@@ -27,7 +27,7 @@ SimpleScanWebApp は、[SimpleScanApp](../../SimpleScanApp/README.md) の Web �
 
 ### 自分の PC だけで使う
 
-ソリューションのフォルダで実行し、ブラウザで `http://localhost:5080` を開きます。
+ソリューションのフォルダで実行し、ブラウザで `http://localhost:5100` を開きます。
 
 ```
 dotnet run -c Release --project WebApplication/SimpleScanWebApp --launch-profile http
@@ -39,8 +39,8 @@ dotnet run -c Release --project WebApplication/SimpleScanWebApp --launch-profile
 dotnet run -c Release --project WebApplication/SimpleScanWebApp --launch-profile lan
 ```
 
-各端末で `http://<サーバーPC の名前または IP アドレス>:5080` を開きます。
-つながらない場合は、サーバー PC のファイアウォールで TCP 5080 番を許可してください。
+各端末で `http://<サーバーPC の名前または IP アドレス>:5100` を開きます。
+つながらない場合は、サーバー PC のファイアウォールで TCP 5100 番を許可してください。
 
 終了するには、起動したコンソールで Ctrl+C を押します。
 
@@ -57,7 +57,7 @@ cd publish/SimpleScanWebApp
 dotnet SimpleScanWebApp.dll
 ```
 
-待ち受けるアドレスとポートは、`appsettings.json` の `Urls`(初期値 `http://0.0.0.0:5080`)で変更できます。
+待ち受けるアドレスとポートは、`appsettings.json` の `Urls`(初期値 `http://0.0.0.0:5100`)で変更できます。
 
 ## 3. 操作権
 
