@@ -24,7 +24,7 @@ mono は、回折格子分光器(モノクロメータ)を制御する STARS ク
 
 * mono のキーファイル(`mono.key`)
 
-装置が無いときは、仮想装置 [pm16c16_sim](../Emulator/pm16c16_sim) と [er4c_sim](../Emulator/er4c_sim/README.md) を利用できます。
+装置が無いときは、仮想装置 [pm16c16_sim](../pm16c16_sim) と [er4c_sim](../er4c_sim/README.md) を利用できます。
 
 ## 2. クイックスタート
 

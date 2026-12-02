@@ -1,14 +1,14 @@
 # er4c_sim
 
 仮想のエンコーダカウンタ ER4C-04A / ER2C-04A です。TCP で装置コマンドを受け、実機と同じ形式で応答します。
-[erxc](../../erxc/README.md) などのクライアントを、装置なしで試せます。
+[erxc](../erxc/README.md) などのクライアントを、装置なしで試せます。
 
 ## 使い方
 
 1. 仮想装置を起動します。
 
    ```
-   dotnet run --project Emulator/er4c_sim -- --debug
+   dotnet run --project er4c_sim -- --debug
    ```
 
    ```

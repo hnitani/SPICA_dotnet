@@ -1,14 +1,14 @@
 # nd261_sim
 
 仮想の HEIDENHAIN ND261 / ND281 エンコーダ表示器です。TCP で RS-232-C の制御文字を受け、実機と同じ形式で測定値を返します。
-[nd261](../../nd261/README.md) を、装置なしで試せます。
+[nd261](../nd261/README.md) を、装置なしで試せます。
 
 ## 使い方
 
 1. 仮想装置を起動します。
 
    ```
-   dotnet run --project Emulator/nd261_sim -- --debug
+   dotnet run --project nd261_sim -- --debug
    ```
 
    ```

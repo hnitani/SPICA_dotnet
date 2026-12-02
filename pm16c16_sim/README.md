@@ -1,14 +1,14 @@
 # pm16c16_sim
 
 仮想の PM16C-16 / PM16C-16A です。TCP で装置コマンドを受け、実機と同じ形式で応答します。
-[pm16c16](../../pm16c16/README.md) などのクライアントを、装置なしで試せます。
+[pm16c16](../pm16c16/README.md) などのクライアントを、装置なしで試せます。
 
 ## 使い方
 
 1. 仮想装置を起動します。
 
    ```
-   dotnet run --project Emulator/pm16c16_sim -- --debug
+   dotnet run --project pm16c16_sim -- --debug
    ```
 
    ```

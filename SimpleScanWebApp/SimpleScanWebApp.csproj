@@ -8,14 +8,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Lib_STARS\Lib_STARS.csproj" />
+    <ProjectReference Include="..\Lib_STARS\Lib_STARS.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- 画面に依存しない部分は Windows アプリ版(SimpleScanApp)と共有する -->
-    <Compile Include="..\..\SimpleScanApp\AppSettings.cs" Link="Shared\AppSettings.cs" />
-    <Compile Include="..\..\SimpleScanApp\ScanCsv.cs" Link="Shared\ScanCsv.cs" />
-    <Compile Include="..\..\SimpleScanApp\UiState.cs" Link="Shared\UiState.cs" />
+    <Compile Include="..\SimpleScanApp\AppSettings.cs" Link="Shared\AppSettings.cs" />
+    <Compile Include="..\SimpleScanApp\ScanCsv.cs" Link="Shared\ScanCsv.cs" />
+    <Compile Include="..\SimpleScanApp\UiState.cs" Link="Shared\UiState.cs" />
   </ItemGroup>
 
 </Project>

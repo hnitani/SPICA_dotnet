@@ -3,7 +3,7 @@
 SimpleScanApp は、STARS サーバーに接続して軸(モーター)とカウンタを操作し、1 軸スキャンを行う Windows アプリです。
 スキャン結果はグラフで確認し、CSV ファイルに保存できます。ウィンドウのタイトルは「Simple scanner」です。
 
-複数の端末から使いたいときは、Web 版の [SimpleScanWebApp](../WebApplication/SimpleScanWebApp/README.md) を使ってください。
+複数の端末から使いたいときは、Web 版の [SimpleScanWebApp](../SimpleScanWebApp/README.md) を使ってください。
 
 > **注意**
 >

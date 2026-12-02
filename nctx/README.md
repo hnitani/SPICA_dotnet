@@ -10,7 +10,7 @@ nctx は、ツジ電子のカウンタ(NCT08 / CT08〜CT64、NCT・DCT の 01F �
 
 * .NET 10(ビルドには SDK、実行だけならランタイム)
 * 接続先の STARS サーバー(kernel)
-* カウンタと、TCP で接続できる NPort。装置が無いときは [仮想装置 ctxx01f_sim](../Emulator/ctxx01f_sim/README.md) で試せます(CT08〜CT64)
+* カウンタと、TCP で接続できる NPort。装置が無いときは [仮想装置 ctxx01f_sim](../ctxx01f_sim/README.md) で試せます(CT08〜CT64)
 * 接続に使うノードのキーファイル(`<ノード名>.key`)
 
 ## 2. クイックスタート

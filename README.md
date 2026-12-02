@@ -41,11 +41,11 @@ SPICA (STARS Protocol Interface for Client Applications)は、従来Perlで書�
 
 | プロジェクト | 説明 |
 |---|---|
-| [ctxx01f_sim](Emulator/ctxx01f_sim/README.md) | 仮想のカウンタ・タイマ CT08-01F 〜 CT64-01F(nctx 用) |
-| [er4c_sim](Emulator/er4c_sim/README.md) | 仮想のエンコーダカウンタ ER4C-04A / ER2C-04A(erxc 用) |
-| [nd261_sim](Emulator/nd261_sim/README.md) | 仮想の HEIDENHAIN ND261 / ND281 エンコーダ表示器(nd261 用) |
-| [pm16c04_sim](Emulator/pm16c04_sim/README.md) | 仮想の PM16C-04 シリーズ(pm16c04 用) |
-| [pm16c16_sim](Emulator/pm16c16_sim/README.md) | 仮想の PM16C-16 / PM16C-16A(pm16c16 用) |
+| [ctxx01f_sim](ctxx01f_sim/README.md) | 仮想のカウンタ・タイマ CT08-01F 〜 CT64-01F(nctx 用) |
+| [er4c_sim](er4c_sim/README.md) | 仮想のエンコーダカウンタ ER4C-04A / ER2C-04A(erxc 用) |
+| [nd261_sim](nd261_sim/README.md) | 仮想の HEIDENHAIN ND261 / ND281 エンコーダ表示器(nd261 用) |
+| [pm16c04_sim](pm16c04_sim/README.md) | 仮想の PM16C-04 シリーズ(pm16c04 用) |
+| [pm16c16_sim](pm16c16_sim/README.md) | 仮想の PM16C-16 / PM16C-16A(pm16c16 用) |
 
 ### Lib(ライブラリ)
 
@@ -77,7 +77,7 @@ SPICA (STARS Protocol Interface for Client Applications)は、従来Perlで書�
 
 | プロジェクト | 説明 |
 |---|---|
-| [WebApplication/SimpleScanWebApp](WebApplication/SimpleScanWebApp/README.md) | SimpleScanApp の Web 版(Blazor Server)。複数の端末から閲覧でき、操作できるのは操作権を持つ 1 人だけ |
+| [SimpleScanWebApp](SimpleScanWebApp/README.md) | SimpleScanApp の Web 版(Blazor Server)。複数の端末から閲覧でき、操作できるのは操作権を持つ 1 人だけ |
 
 利用者の認証はありません。信頼できるネットワークの中だけで使ってください。
 起動方法と操作はマニュアルを参照してください。

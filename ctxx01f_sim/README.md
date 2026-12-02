@@ -1,14 +1,14 @@
 # ctxx01f_sim
 
 仮想のカウンタ・タイマ CT08-01F 〜 CT64-01F です。TCP で装置コマンドを受け、実機と同じ形式で応答します。
-[nctx](../../nctx/README.md) などのクライアントを、装置なしで試せます。
+[nctx](../nctx/README.md) などのクライアントを、装置なしで試せます。
 
 ## 使い方
 
 1. 仮想装置を起動します。
 
    ```
-   dotnet run --project Emulator/ctxx01f_sim -- --debug
+   dotnet run --project ctxx01f_sim -- --debug
    ```
 
    ```

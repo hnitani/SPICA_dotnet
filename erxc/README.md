@@ -10,7 +10,7 @@ erxc は、ツジ電子のエンコーダカウンタ(ER4C-04 / ER2C-04 / ER4C-0
 
 * .NET 10(ビルドには SDK、実行だけならランタイム)
 * 接続先の STARS サーバー(kernel)
-* エンコーダカウンタと、TCP で接続できる NPort。装置が無いときは [仮想装置 er4c_sim](../Emulator/er4c_sim/README.md) で試せます
+* エンコーダカウンタと、TCP で接続できる NPort。装置が無いときは [仮想装置 er4c_sim](../er4c_sim/README.md) で試せます
 * 接続に使うノードのキーファイル(`<ノード名>.key`)
 
 ## 2. クイックスタート

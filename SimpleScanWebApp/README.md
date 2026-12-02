@@ -1,6 +1,6 @@
 # SimpleScanWebApp ユーザーマニュアル
 
-SimpleScanWebApp は、[SimpleScanApp](../../SimpleScanApp/README.md) の Web 版です。ブラウザから STARS の軸(モーター)と
+SimpleScanWebApp は、[SimpleScanApp](../SimpleScanApp/README.md) の Web 版です。ブラウザから STARS の軸(モーター)と
 カウンタを操作し、1 軸スキャンを行います。画面のタイトルは「Simple scanner」です。
 
 * STARS への接続はサーバー(このアプリを動かす PC)が 1 つだけ持ち、すべてのブラウザで共有します。
@@ -30,13 +30,13 @@ SimpleScanWebApp は、[SimpleScanApp](../../SimpleScanApp/README.md) の Web �
 ソリューションのフォルダで実行し、ブラウザで `http://localhost:5100` を開きます。
 
 ```
-dotnet run -c Release --project WebApplication/SimpleScanWebApp --launch-profile http
+dotnet run -c Release --project SimpleScanWebApp --launch-profile http
 ```
 
 ### 他の端末からも使う
 
 ```
-dotnet run -c Release --project WebApplication/SimpleScanWebApp --launch-profile lan
+dotnet run -c Release --project SimpleScanWebApp --launch-profile lan
 ```
 
 各端末で `http://<サーバーPC の名前または IP アドレス>:5100` を開きます。
@@ -47,7 +47,7 @@ dotnet run -c Release --project WebApplication/SimpleScanWebApp --launch-profile
 ### 発行して配置する
 
 ```
-dotnet publish WebApplication/SimpleScanWebApp -c Release -o publish/SimpleScanWebApp
+dotnet publish SimpleScanWebApp -c Release -o publish/SimpleScanWebApp
 ```
 
 できたフォルダに移動してから実行します(別のフォルダから実行すると、`appsettings.json` が読まれません)。
@@ -110,7 +110,7 @@ dotnet SimpleScanWebApp.dll
 
 * **接続先(Address、Port、UseKeyword)を変えたときは**、Keyword / Keyfile を指定し直してください。保存した Keyword を別のサーバーへ送らないためです。
 * **Keyfile** は、サーバー PC の `keys` フォルダに置いたものだけを選べます。`keys` フォルダは、実行ファイル(`SimpleScanWebApp.dll`)と同じ場所に作ります。
-  * `dotnet run -c Release` の場合: `WebApplication/SimpleScanWebApp/bin/Release/net10.0/keys`
+  * `dotnet run -c Release` の場合: `SimpleScanWebApp/bin/Release/net10.0/keys`
   * 発行した場合: 発行先フォルダの `keys`
 * 同じ接続先に接続し直すと、設定済みの軸とカウンタは自動で使える状態に戻ります。接続先を変えると解除されます。
 * サーバー側から切断された場合、自動では再接続しません。「Connect」を押してください。
