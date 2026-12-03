@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <base href="/" />
+    <base href="@(HttpContext?.Request.PathBase.Value?.TrimEnd('/') + "/")" />
     <ResourcePreloader />
     <link rel="stylesheet" href="@Assets["app.css"]" />
     <link rel="stylesheet" href="@Assets["SimpleScanWebApp.styles.css"]" />
@@ -21,6 +21,9 @@
 </html>
 
 @code {
+    [CascadingParameter]
+    HttpContext? HttpContext { get; set; }
+
     // ブラウザの保存領域(表示名)を使うため、事前レンダリングはしない。
     static readonly Microsoft.AspNetCore.Components.Web.InteractiveServerRenderMode PageMode = new(prerender: false);
 }

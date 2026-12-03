@@ -58,6 +58,23 @@ dotnet SimpleScanWebApp.dll
 ```
 
 待ち受けるアドレスとポートは、`appsettings.json` の `Urls`(初期値 `http://0.0.0.0:5100`)で変更できます。
+起動時の引数でも指定できます(設定ファイルより優先されます)。
+
+```
+dotnet SimpleScanWebApp.dll --urls http://0.0.0.0:5200
+```
+
+### リバースプロキシの下で使う
+
+`http://サーバー/simplescan/` のように、パスの途中に置いて公開するときは、`appsettings.json` の `PathBase` に接頭辞を指定します。
+引数でも指定できます。
+
+```
+dotnet SimpleScanWebApp.dll --PathBase=/simplescan
+```
+
+プロキシが接頭辞を取り除いて転送する場合も、取り除かずに転送する場合も使えます。
+プロキシでは、WebSocket(画面の更新に使います)の転送を有効にしてください。
 
 ## 3. 操作権
 

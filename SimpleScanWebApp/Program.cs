@@ -20,6 +20,16 @@ builder.Services.AddScoped<CircuitHandler, ReleaseControlCircuitHandler>();
 
 var app = builder.Build();
 
+// リバースプロキシの下の /simplescan のようなパスで公開するときの接頭辞(設定 PathBase、引数 --PathBase=/simplescan)。
+// 接頭辞を取り除いて転送するプロキシも、取り除かずに転送するプロキシも扱える。
+var pathBase = builder.Configuration["PathBase"]?.Trim().Trim('/');
+if (!string.IsNullOrEmpty(pathBase))
+{
+    app.UsePathBase("/" + pathBase);
+    // WebApplication は UseRouting を先頭に自動で入れるので、接頭辞を外した後で照合されるよう明示する。
+    app.UseRouting();
+}
+
 // 所内 LAN で HTTP を使うため、HTTPS へのリダイレクトはしない。
 if (!app.Environment.IsDevelopment())
 {
