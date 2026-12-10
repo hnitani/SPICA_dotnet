@@ -73,7 +73,7 @@ SPICA (STARS Protocol Interface for Client Applications)は、従来Perlで書�
 
 | プロジェクト | 説明 |
 |---|---|
-| AxisControlApp | 設定ファイル(`config.json`)に書いた軸を並べ、絶対移動・相対移動・停止を行う Windows アプリ |
+| [AxisControlApp](AxisControlApp/README.md) | 設定ファイル(`config.json`)に書いた軸を並べ、絶対移動・相対移動・停止を行う Windows アプリ |
 | [SimpleScanApp](SimpleScanApp/README.md) | 軸とカウンタを操作し、1 軸スキャンのグラフ表示と CSV 保存を行う Windows アプリ |
 
 ### WebApplication(Web アプリケーション)

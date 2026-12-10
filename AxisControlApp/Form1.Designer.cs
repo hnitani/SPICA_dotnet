@@ -28,39 +28,39 @@
         /// </summary>
         private void InitializeComponent()
         {
-            button1 = new Button();
-            button2 = new Button();
+            button_quit = new Button();
+            button_copy = new Button();
             SuspendLayout();
             // 
-            // button1
+            // button_quit
             // 
-            button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button1.Location = new Point(893, 98);
-            button1.Name = "button1";
-            button1.Size = new Size(75, 23);
-            button1.TabIndex = 1;
-            button1.Text = "Quit";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
+            button_quit.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            button_quit.Location = new Point(893, 98);
+            button_quit.Name = "button_quit";
+            button_quit.Size = new Size(75, 23);
+            button_quit.TabIndex = 1;
+            button_quit.Text = "Quit";
+            button_quit.UseVisualStyleBackColor = true;
+            button_quit.Click += ButtonQuit_Click;
             // 
-            // button2
+            // button_copy
             // 
-            button2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            button2.Location = new Point(12, 98);
-            button2.Name = "button2";
-            button2.Size = new Size(75, 23);
-            button2.TabIndex = 2;
-            button2.Text = "Copy";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += button2_Click;
+            button_copy.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            button_copy.Location = new Point(12, 98);
+            button_copy.Name = "button_copy";
+            button_copy.Size = new Size(75, 23);
+            button_copy.TabIndex = 2;
+            button_copy.Text = "Copy";
+            button_copy.UseVisualStyleBackColor = true;
+            button_copy.Click += ButtonCopy_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(980, 133);
-            Controls.Add(button2);
-            Controls.Add(button1);
+            Controls.Add(button_copy);
+            Controls.Add(button_quit);
             Name = "Form1";
             Text = "STARS Axis Controller";
             Load += Form1_Load;
@@ -68,7 +68,7 @@
         }
 
         #endregion
-        private Button button1;
-        private Button button2;
+        private Button button_quit;
+        private Button button_copy;
     }
 }

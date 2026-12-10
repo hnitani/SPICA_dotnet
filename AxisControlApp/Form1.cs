@@ -7,13 +7,21 @@ namespace AxisControlApp
 {
     public partial class Form1 : Form
     {
+        // STARS との接続が切れたときに、再接続を試みる間隔。
+        const int ReconnectIntervalMs = 3000;
+
+        // 部品の周りの余白。
+        const int Gap = 8;
+
         readonly ApplicationConfig config = new();
+        readonly string configName;
 
         StarsConnection? stars;
 
-        Point offset = new Point(13, 13);
-
         readonly List<AxisControlParts> axisPanels = new();
+
+        readonly System.Windows.Forms.Timer reconnectTimer = new() { Interval = ReconnectIntervalMs };
+        bool reconnecting;
 
         // コンストラクター内では閉じられないので、起動に失敗したら Load で閉じる。
         readonly bool ready;
@@ -21,6 +29,7 @@ namespace AxisControlApp
         public Form1(string configName)
         {
             InitializeComponent();
+            this.configName = configName;
             FormClosed += (_, _) => CloseConnection();
 
             var configfile = Path.Combine(AppContext.BaseDirectory, configName + ".json");
@@ -36,16 +45,11 @@ namespace AxisControlApp
 
                 config = JsonSerializer.Deserialize<ApplicationConfig>(File.ReadAllText(configfile))
                     ?? throw new JsonException("The config file is empty.");
+                config.Validate();
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Could not read config file [{configfile}].\r\n{ex.Message}");
-                return;
-            }
-
-            if (config.AxisConfig.Count == 0)
-            {
-                MessageBox.Show("There is no Axis setting in config file.");
                 return;
             }
 
@@ -65,33 +69,7 @@ namespace AxisControlApp
 
             ready = true;
             Text = config.FormTitle;
-            Height = offset.Y + config.AxisConfig.Count * 80 + 79;
-
-            var imageList = new List<string>();
-            if (config.ImagePath != "")
-            {
-                imageList.Add(config.ImagePath);
-            }
-            imageList.Add(configName + ".bmp");
-            imageList.Add(configName + ".jpg");
-            imageList.Add(configName + ".png");
-
-            foreach (var imgpath in imageList)
-            {
-                if (Path.Exists(imgpath))
-                {
-                    var pict = new PictureBox();
-                    pict.Location = new Point(12, 12);
-                    pict.Size = new Size(300, 225);
-                    pict.ImageLocation = imgpath;
-                    pict.SizeMode = PictureBoxSizeMode.Zoom;
-                    Controls.Add(pict);
-
-                    offset.X += pict.Width;
-                    Width += pict.Width;
-                    break;
-                }
-            }
+            reconnectTimer.Tick += (_, _) => Reconnect();
         }
 
         private async void Form1_Load(object? sender, EventArgs e)
@@ -102,18 +80,116 @@ namespace AxisControlApp
                 return;
             }
 
-            for (int i = 0; i < config.AxisConfig.Count; i++)
+            var picture = CreatePicture();
+            var list = CreateAxisList(picture?.Right ?? 0);
+            FitToContents(list, picture);
+
+            reconnectTimer.Start();
+            await Task.WhenAll(axisPanels.Select((panel, i) => panel.InitializeAsync(stars!, config.AxisConfig[i])));
+        }
+
+        // 画像があれば左上に表示する。相対パスは、設定ファイルと同じく実行ファイルのフォルダが基準。
+        PictureBox? CreatePicture()
+        {
+            var candidates = new[] { config.ImagePath, configName + ".bmp", configName + ".jpg", configName + ".png" };
+
+            string? path = candidates
+                .Where(name => name.Length > 0)
+                .Select(name => Path.Combine(AppContext.BaseDirectory, name))
+                .FirstOrDefault(File.Exists);
+            if (path == null) return null;
+
+            var picture = new PictureBox
             {
-                var panel = new AxisControlParts() { Location = new Point(offset.X, offset.Y + i * 80) };
+                Location = new Point(LogicalToDeviceUnits(12), LogicalToDeviceUnits(12)),
+                Size = LogicalToDeviceUnits(new Size(300, 225)),
+                ImageLocation = path,
+                SizeMode = PictureBoxSizeMode.Zoom,
+            };
+            Controls.Add(picture);
+            return picture;
+        }
+
+        // 軸のパネルを縦に並べる。入りきらないときはスクロールする。
+        FlowLayoutPanel CreateAxisList(int left)
+        {
+            var list = new FlowLayoutPanel
+            {
+                Location = new Point(left + Gap, Gap),
+                FlowDirection = FlowDirection.TopDown,
+                WrapContents = false,
+                AutoScroll = true,
+            };
+            Controls.Add(list);
+
+            foreach (var _ in config.AxisConfig)
+            {
+                var panel = new AxisControlParts();
                 axisPanels.Add(panel);
-                Controls.Add(panel);
+                list.Controls.Add(panel);
             }
 
-            await Task.WhenAll(axisPanels.Select((panel, i) => panel.InitializeAsync(stars!, config.AxisConfig[i])));
+            return list;
+        }
+
+        // 画面の大きさを超えない範囲で、すべてのパネルが見える大きさにする。
+        void FitToContents(FlowLayoutPanel list, PictureBox? picture)
+        {
+            var panel = axisPanels[0];
+            int rowHeight = panel.Height + panel.Margin.Vertical;
+            int width = panel.Width + panel.Margin.Horizontal + SystemInformation.VerticalScrollBarWidth;
+
+            // 下端のボタンに必要な高さ。
+            int bottom = ClientSize.Height - button_quit.Top + Gap;
+
+            var screen = Screen.FromControl(this).WorkingArea;
+            int available = screen.Height - (Height - ClientSize.Height) - bottom - Gap * 2;
+
+            int height = Math.Min(rowHeight * axisPanels.Count + Gap, Math.Max(rowHeight, available));
+            if (picture != null) height = Math.Max(height, picture.Bottom);
+
+            ClientSize = new Size(list.Left + width + Gap, Gap + height + bottom);
+            list.Size = new Size(width, height);
+            list.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            CenterToScreen();
+        }
+
+        // 切断されていたら接続し直す。各軸のパネルは、接続できると状態を読み直す。
+        async void Reconnect()
+        {
+            var connection = stars;
+            if (connection == null || reconnecting) return;
+
+            if (connection.IsConnected)
+            {
+                Text = config.FormTitle;
+                return;
+            }
+
+            reconnecting = true;
+            Text = $"{config.FormTitle} (reconnecting to STARS...)";
+            try
+            {
+                // 接続は時間がかかることがあるので、画面を止めないように別スレッドで行う。
+                if (await Task.Run(connection.Connect) && !IsDisposed)
+                {
+                    Text = config.FormTitle;
+                }
+            }
+            catch (ObjectDisposedException)
+            {
+                // 終了中。
+            }
+            finally
+            {
+                reconnecting = false;
+            }
         }
 
         void CloseConnection()
         {
+            reconnectTimer.Dispose();
+
             foreach (var panel in axisPanels)
             {
                 panel.Dispose();
@@ -123,12 +199,12 @@ namespace AxisControlApp
             stars = null;
         }
 
-        private void button1_Click(object? sender, EventArgs e)
+        private void ButtonQuit_Click(object? sender, EventArgs e)
         {
             Close();
         }
 
-        private void button2_Click(object? sender, EventArgs e)
+        private void ButtonCopy_Click(object? sender, EventArgs e)
         {
             //copy parameter to clipboard
 
