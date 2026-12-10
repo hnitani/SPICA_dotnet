@@ -1,5 +1,6 @@
 <Solution>
   <Folder Name="/Application/">
+    <Project Path="AxisControlApp/AxisControlApp.csproj" />
     <Project Path="SimpleScanApp/SimpleScanApp.csproj" Id="6061ff41-2d0d-4dbe-884b-8094bb7de636" />
   </Folder>
   <Folder Name="/Client/">
@@ -26,6 +27,7 @@
   </Folder>
   <Folder Name="/Lib/">
     <Project Path="Lib_STARS/Lib_STARS.csproj" />
+    <Project Path="Lib_STARS_GUI/Lib_STARS_GUI.csproj" />
   </Folder>
   <Folder Name="/Logo/">
     <File Path="Logo/README.md" />

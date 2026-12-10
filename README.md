@@ -52,6 +52,7 @@ SPICA (STARS Protocol Interface for Client Applications)は、従来Perlで書�
 | プロジェクト | 説明 |
 |---|---|
 | Lib_STARS | STARS サーバーとの通信、軸・カウンタのノードの操作、1 軸スキャン、NPort などを介した TCP 通信を行う共通ライブラリ |
+| Lib_STARS_GUI | Lib_STARS を使う Windows Forms の部品。1 軸分の表示と移動・停止の操作パネル `AxisControlParts` |
 
 ### Tool(コマンドラインツール)
 
@@ -71,6 +72,7 @@ SPICA (STARS Protocol Interface for Client Applications)は、従来Perlで書�
 
 | プロジェクト | 説明 |
 |---|---|
+| AxisControlApp | 設定ファイル(`config.json`)に書いた軸を並べ、絶対移動・相対移動・停止を行う Windows アプリ |
 | [SimpleScanApp](SimpleScanApp/README.md) | 軸とカウンタを操作し、1 軸スキャンのグラフ表示と CSV 保存を行う Windows アプリ |
 
 ### WebApplication(Web アプリケーション)
@@ -90,7 +92,7 @@ SPICA (STARS Protocol Interface for Client Applications)は、従来Perlで書�
 dotnet build SPICA_dotnet.slnx
 ```
 
-ToolGUI のプロジェクトと SimpleScanApp は Windows Forms アプリ(`net10.0-windows`)で、Windows 用です。
+ToolGUI と Application のプロジェクトは Windows Forms アプリ(`net10.0-windows`)で、Windows 用です。Lib_STARS_GUI も Windows 用です。
 
 ## ライセンス
 
