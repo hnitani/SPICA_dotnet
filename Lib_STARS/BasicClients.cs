@@ -2,6 +2,14 @@
 
 namespace Lib_STARS
 {
+    /// <summary>軸の速度の種類。速度の値は種類ごとに装置が保持している。</summary>
+    public enum AxisSpeed
+    {
+        High,
+        Middle,
+        Low,
+    }
+
     /// <summary>pm16 シリーズおよび互換の軸ノード。</summary>
     public class AxisNode : StarsNodeClient
     {
@@ -109,6 +117,43 @@ namespace Lib_STARS
         {
             await RequestAsync("Preset", FormatValue(presetValue), cancellationToken: cancellationToken).ConfigureAwait(false);
         }
+
+        /// <summary>
+        /// 指定した速度(High / Middle / Low)の値を変更する。移動に使う速度の切り替えは <see cref="SelectSpeedAsync"/>。
+        /// 設定できる範囲は装置による。範囲外などで拒否されると <see cref="StarsCommandException"/>。
+        /// </summary>
+        public async Task SetSpeedAsync(AxisSpeed speed, int value, CancellationToken cancellationToken = default)
+        {
+            await RequestAsync($"Set{SpeedName(speed)}Speed", value.ToString(CultureInfo.InvariantCulture), cancellationToken: cancellationToken).ConfigureAwait(false);
+        }
+
+        /// <summary>指定した速度(High / Middle / Low)に設定されている値を問い合わせて返す。</summary>
+        public async Task<int> GetSpeedAsync(AxisSpeed speed, CancellationToken cancellationToken = default)
+        {
+            string command = $"Get{SpeedName(speed)}Speed";
+            var reply = await RequestAsync(command, cancellationToken: cancellationToken).ConfigureAwait(false);
+
+            if (!int.TryParse(reply.Parameters, NumberStyles.Integer, CultureInfo.InvariantCulture, out int value))
+            {
+                throw new StarsCommandException($"{NodeName}: unexpected {command} reply: {reply.Parameters}", reply);
+            }
+
+            return value;
+        }
+
+        /// <summary>移動に使う速度を High / Middle / Low から選ぶ。PM16C-04 / 04S の軸は未対応(04X と PM16C-16 は対応)。</summary>
+        public async Task SelectSpeedAsync(AxisSpeed speed, CancellationToken cancellationToken = default)
+        {
+            await RequestAsync($"Speed{SpeedName(speed)}", cancellationToken: cancellationToken).ConfigureAwait(false);
+        }
+
+        static string SpeedName(AxisSpeed speed) => speed switch
+        {
+            AxisSpeed.High => "High",
+            AxisSpeed.Middle => "Middle",
+            AxisSpeed.Low => "Low",
+            _ => throw new ArgumentOutOfRangeException(nameof(speed)),
+        };
 
         public class AxisNodeConfig : StarsNodeConfig
         {
