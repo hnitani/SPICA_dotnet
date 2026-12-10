@@ -16,7 +16,7 @@ public sealed class MainForm : Form
         { "N0", "AOffsetG", "AOffsetM", "rA", "rB", "n20", "GxPosition", "GEncoderOffset", "M2EncoderOffset" };
 
     readonly Settings settings = Settings.Load();
-    StarsDriver? driver;
+    StarsConnection? driver;
     bool working;                 // 通信中 (操作を重ねない)
     string selected = "";         // mono で選択中の回折格子
     string? editOriginal;
@@ -156,7 +156,7 @@ public sealed class MainForm : Form
         SaveSettings();
         var info = new StarsConnectionInfo(settings.Host, settings.Port, settings.NodeName, settings.KeyWord, settings.UseKeyWord);
         driver?.Dispose();
-        var d = new StarsDriver(info);
+        var d = new StarsConnection(info);
         driver = d;
         d.Disconnected += (_, _) => { if (IsHandleCreated && !IsDisposed) BeginInvoke(OnDisconnected); };
 

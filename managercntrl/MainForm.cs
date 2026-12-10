@@ -12,7 +12,7 @@ public sealed class MainForm : Form
     const int ReqTimeoutMs = 10000;
 
     readonly Settings settings = Settings.Load();
-    StarsDriver? driver;
+    StarsConnection? driver;
 
     readonly TextBox txtHost = new() { Width = 130 };
     readonly NumericUpDown numPort = new() { Minimum = 1, Maximum = 65535, Width = 60 };
@@ -150,7 +150,7 @@ public sealed class MainForm : Form
         string key = settings.UseKeyWord ? settings.KeyWord : Path.Combine(AppContext.BaseDirectory, settings.KeyWord);
         var info = new StarsConnectionInfo(settings.Host, settings.Port, settings.NodeName, key, settings.UseKeyWord);
         driver?.Dispose();
-        var d = new StarsDriver(info);
+        var d = new StarsConnection(info);
         driver = d;
         d.Disconnected += (_, _) => { if (IsHandleCreated && !IsDisposed) BeginInvoke(OnDisconnected); };
 

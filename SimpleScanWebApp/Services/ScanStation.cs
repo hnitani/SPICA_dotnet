@@ -23,9 +23,9 @@ namespace SimpleScanWebApp.Services
 
         readonly object sync = new object();
 
-        StarsDriver? driver;
-        AxisDriver? axis;
-        CounterDriver? counter;
+        StarsConnection? driver;
+        AxisNode? axis;
+        CounterNode? counter;
         SimpleScanner? scanner;
         CancellationTokenSource? scanCts;
         CancellationTokenSource? axisListCts;
@@ -351,7 +351,7 @@ namespace SimpleScanWebApp.Services
                 {
                     if (driver == null)
                     {
-                        driver = new StarsDriver(info);
+                        driver = new StarsConnection(info);
                         driver.SystemMessageReceived += (s, e) => { AddLog(e.Message); NotifyChanged(); };
                         driver.Connected += (s, e) => SetConnectionStatus("Connected");
                         driver.Disconnected += (s, e) => SetConnectionStatus("Disconnected");
@@ -531,7 +531,7 @@ namespace SimpleScanWebApp.Services
                 }
 
                 int decimals = Math.Clamp(settings.Devices.DecimalPlaces, 0, 10);
-                var newAxis = new AxisDriver(current, new AxisDriver.AxisDriverConfig(node, decimals));
+                var newAxis = new AxisNode(current, new AxisNode.AxisNodeConfig(node, decimals));
                 bool ready;
                 try
                 {
@@ -580,7 +580,7 @@ namespace SimpleScanWebApp.Services
 
         void DisposeAxis()
         {
-            AxisDriver? old;
+            AxisNode? old;
             lock (sync)
             {
                 old = axis;
@@ -599,7 +599,7 @@ namespace SimpleScanWebApp.Services
             return MoveAsync(sessionId, a => a.MoveREL(settings.Manual.RelStep * Math.Sign(direction)));
         }
 
-        async Task MoveAsync(string sessionId, Func<AxisDriver, Task> move)
+        async Task MoveAsync(string sessionId, Func<AxisNode, Task> move)
         {
             if (!Allowed(sessionId, ui => ui.AxisControlEnabled && ui.AxisMoveEnabled)) return;
 
@@ -640,7 +640,7 @@ namespace SimpleScanWebApp.Services
                     return;
                 }
 
-                var newCounter = new CounterDriver(current, new CounterDriver.CounterDriverConfig(node));
+                var newCounter = new CounterNode(current, new CounterNode.CounterNodeConfig(node));
                 bool ready;
                 try
                 {
@@ -671,7 +671,7 @@ namespace SimpleScanWebApp.Services
 
         void DisposeCounter()
         {
-            CounterDriver? old;
+            CounterNode? old;
             lock (sync)
             {
                 old = counter;
@@ -690,7 +690,7 @@ namespace SimpleScanWebApp.Services
             return RunCountAsync(sessionId, c => c.CountOffset(settings.Manual.CountDwell));
         }
 
-        async Task RunCountAsync(string sessionId, Func<CounterDriver, Task> count)
+        async Task RunCountAsync(string sessionId, Func<CounterNode, Task> count)
         {
             if (!Allowed(sessionId, ui => ui.CounterControlEnabled && ui.CounterCountEnabled)) return;
 

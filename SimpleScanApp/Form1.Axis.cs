@@ -18,7 +18,7 @@ namespace SimpleScanApp
             comboBox_axischild.Text = "";
 
             string? parent = comboBox_axisparent.SelectedItem?.ToString();
-            var driver = starsDriver;
+            var driver = starsConnection;
             if (parent == null || driver == null || !driver.IsConnected) return;
 
             try
@@ -75,7 +75,7 @@ namespace SimpleScanApp
                     return;
                 }
 
-                if (starsDriver == null || !starsDriver.IsConnected) return;
+                if (starsConnection == null || !starsConnection.IsConnected) return;
 
                 string? node = BuildAxisNode();
                 if (node == null)
@@ -84,7 +84,7 @@ namespace SimpleScanApp
                     return;
                 }
 
-                var newAxis = new AxisDriver(starsDriver, new AxisDriver.AxisDriverConfig(node, (int)numericUpDown_decimals.Value));
+                var newAxis = new AxisNode(starsConnection, new AxisNode.AxisNodeConfig(node, (int)numericUpDown_decimals.Value));
                 bool ready;
                 try
                 {
@@ -142,7 +142,7 @@ namespace SimpleScanApp
             textBox_axisbusy.Text = "";
         }
 
-        private void Axis_ValueChanged(object? sender, AxisDriver.ValueChangedEventArgs e)
+        private void Axis_ValueChanged(object? sender, AxisNode.ValueChangedEventArgs e)
         {
             OnUi(() => textBox_pv.Text = $"{e.Value}");
         }

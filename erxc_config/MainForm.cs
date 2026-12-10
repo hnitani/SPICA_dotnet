@@ -14,7 +14,7 @@ public sealed class MainForm : Form
     static readonly string[] EditSuffix = { "", "", "", "Offset", "Factor", "Average", "Calc" };
 
     readonly Settings settings = Settings.Load();
-    StarsDriver? driver;
+    StarsConnection? driver;
     bool refreshing;
     string? editOriginal;
 
@@ -155,7 +155,7 @@ public sealed class MainForm : Form
         SaveSettings();
         var info = new StarsConnectionInfo(settings.Host, settings.Port, settings.NodeName, settings.KeyWord, settings.UseKeyWord);
         driver?.Dispose();
-        var d = new StarsDriver(info);
+        var d = new StarsConnection(info);
         driver = d;
         d.Disconnected += (_, _) => { if (IsHandleCreated && !IsDisposed) BeginInvoke(OnDisconnected); };
 

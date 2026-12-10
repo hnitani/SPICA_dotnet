@@ -60,7 +60,7 @@ namespace Lib_STARS
     {
         protected const int InitTimeoutMs = 3000;
 
-        protected StarsDriver Stars { get; }
+        protected StarsConnection Stars { get; }
 
         public StarsNodeConfig Config { get; }
         public string DisplayName => Config.DisplayName;
@@ -86,9 +86,9 @@ namespace Lib_STARS
 
         volatile bool disposed = false;
 
-        protected StarsNodeClient(StarsDriver starsDriver, StarsNodeConfig config)
+        protected StarsNodeClient(StarsConnection starsConnection, StarsNodeConfig config)
         {
-            Stars = starsDriver ?? throw new ArgumentNullException(nameof(starsDriver));
+            Stars = starsConnection ?? throw new ArgumentNullException(nameof(starsConnection));
             Config = config ?? throw new ArgumentNullException(nameof(config));
 
             Stars.DataReceived += Stars_DataReceived;

@@ -38,7 +38,7 @@ namespace Lib_STARS
         }
     }
 
-    public class StarsDriver : IDisposable
+    public class StarsConnection : IDisposable
     {
         readonly StarsInterface3 stars;
 
@@ -66,7 +66,7 @@ namespace Lib_STARS
         volatile bool disposed = false;
 
         /// <param name="autoConnect">true のときコンストラクター内で接続する(イベントは購読前なので、結果は IsConnected で確認する)。</param>
-        public StarsDriver(StarsConnectionInfo connectionParameters, bool autoConnect = false, bool useKeepAlive = false)
+        public StarsConnection(StarsConnectionInfo connectionParameters, bool autoConnect = false, bool useKeepAlive = false)
         {
             ConnectionParameters = connectionParameters ?? throw new ArgumentNullException(nameof(connectionParameters));
 

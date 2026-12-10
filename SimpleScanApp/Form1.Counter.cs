@@ -16,7 +16,7 @@ namespace SimpleScanApp
                     return;
                 }
 
-                if (starsDriver == null || !starsDriver.IsConnected) return;
+                if (starsConnection == null || !starsConnection.IsConnected) return;
 
                 string? node = comboBox_counter.SelectedItem?.ToString();
                 if (node == null)
@@ -25,7 +25,7 @@ namespace SimpleScanApp
                     return;
                 }
 
-                var newCounter = new CounterDriver(starsDriver, new CounterDriver.CounterDriverConfig(node));
+                var newCounter = new CounterNode(starsConnection, new CounterNode.CounterNodeConfig(node));
                 bool ready;
                 try
                 {
@@ -123,7 +123,7 @@ namespace SimpleScanApp
             OnUi(() => textBox_counterbusy.Text = e.IsBusy ? "Busy" : "Ready");
         }
 
-        private void Counter_ValueChanged(object? sender, CounterDriver.ValueChangedEventArgs e)
+        private void Counter_ValueChanged(object? sender, CounterNode.ValueChangedEventArgs e)
         {
             OnUi(CounterDisplayUpdate);
         }

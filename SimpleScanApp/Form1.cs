@@ -6,9 +6,9 @@ namespace SimpleScanApp
     // 機能ごとの処理は Form1.Connection.cs / Form1.Axis.cs / Form1.Counter.cs / Form1.Scan.cs。
     public partial class Form1 : Form
     {
-        StarsDriver? starsDriver;
-        AxisDriver? axis;
-        CounterDriver? counter;
+        StarsConnection? starsConnection;
+        AxisNode? axis;
+        CounterNode? counter;
         SimpleScanner? scanner;
         CancellationTokenSource? scanCts;
 
@@ -79,8 +79,8 @@ namespace SimpleScanApp
             // 軸とカウンターを先に破棄して flgoff を送ってから、接続を閉じる。
             DisposeAxis();
             DisposeCounter();
-            starsDriver?.Dispose();
-            starsDriver = null;
+            starsConnection?.Dispose();
+            starsConnection = null;
         }
 
         #region Settings
@@ -198,7 +198,7 @@ namespace SimpleScanApp
 
             var state = UiStateCalculator.Compute(new UiInputs(
                 Connecting: connecting,
-                Connected: starsDriver?.IsConnected == true,
+                Connected: starsConnection?.IsConnected == true,
                 AxisSet: axis != null,
                 AxisReady: axis?.IsReady == true,
                 CounterSet: counter != null,

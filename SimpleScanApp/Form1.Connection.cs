@@ -40,32 +40,32 @@ namespace SimpleScanApp
 
         async Task ToggleConnectionAsync()
         {
-            if (starsDriver is { IsConnected: true })
+            if (starsConnection is { IsConnected: true })
             {
-                starsDriver.Disconnect();
+                starsConnection.Disconnect();
                 textBox_connstatus.Text = "Disconnected";
                 UpdateUiState();
                 return;
             }
 
             var info = BuildConnectionInfo();
-            if (starsDriver == null)
+            if (starsConnection == null)
             {
-                starsDriver = new StarsDriver(info);
-                starsDriver.SystemMessageReceived += StarsDriver_SystemMessageReceived;
-                starsDriver.Connected += StarsDriver_Connected;
-                starsDriver.Disconnected += StarsDriver_Disconnected;
+                starsConnection = new StarsConnection(info);
+                starsConnection.SystemMessageReceived += StarsConnection_SystemMessageReceived;
+                starsConnection.Connected += StarsConnection_Connected;
+                starsConnection.Disconnected += StarsConnection_Disconnected;
             }
-            else if (!SameDestination(starsDriver.ConnectionParameters, info))
+            else if (!SameDestination(starsConnection.ConnectionParameters, info))
             {
                 // 接続先が変わったときは、設定済みの軸・カウンターは別のサーバーのものなので解除する。
                 // 接続先が同じなら、同じドライバーで再接続し、軸とカウンターは自動的に初期化し直される。
                 DisposeAxis();
                 DisposeCounter();
-                starsDriver.UpdateConnectionParameters(info);
+                starsConnection.UpdateConnectionParameters(info);
             }
 
-            var driver = starsDriver;
+            var driver = starsConnection;
             connecting = true;
             textBox_connstatus.Text = "Connecting...";
             UpdateUiState();
@@ -91,12 +91,12 @@ namespace SimpleScanApp
         }
 
         // 以下の 3 つのイベントは受信スレッドやタイマーのスレッドで発生するので、OnUi で UI スレッドへ渡す。
-        private void StarsDriver_SystemMessageReceived(object? sender, SystemMessageReceivedEventArgs e)
+        private void StarsConnection_SystemMessageReceived(object? sender, SystemMessageReceivedEventArgs e)
         {
             SetStatus(e.Message);
         }
 
-        private void StarsDriver_Connected(object? sender, EventArgs e)
+        private void StarsConnection_Connected(object? sender, EventArgs e)
         {
             OnUi(() =>
             {
@@ -106,7 +106,7 @@ namespace SimpleScanApp
         }
 
         // サーバー側の切断でも発生する。
-        private void StarsDriver_Disconnected(object? sender, EventArgs e)
+        private void StarsConnection_Disconnected(object? sender, EventArgs e)
         {
             OnUi(() =>
             {
@@ -150,9 +150,9 @@ namespace SimpleScanApp
         // System listnodes の応答("@listnodes node1 node2 ...")から、軸とカウンターの選択肢を作る。
         async Task RefreshNodesAsync()
         {
-            if (starsDriver == null || !starsDriver.IsConnected) return;
+            if (starsConnection == null || !starsConnection.IsConnected) return;
 
-            var reply = await starsDriver.RequestAsync("System", "listnodes");
+            var reply = await starsConnection.RequestAsync("System", "listnodes");
             if (!reply.IsSuccess)
             {
                 SetStatus($"Could not get the node list ({reply.Status}).");

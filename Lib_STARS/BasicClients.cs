@@ -3,11 +3,11 @@
 namespace Lib_STARS
 {
     /// <summary>pm16 シリーズおよび互換の軸ノード。</summary>
-    public class AxisDriver : StarsNodeClient
+    public class AxisNode : StarsNodeClient
     {
         const int DefaultTimeoutMs = 600000;
 
-        public new AxisDriverConfig Config { get; }
+        public new AxisNodeConfig Config { get; }
 
         readonly object valueLock = new object();
         decimal presentValue = 0m;
@@ -17,7 +17,7 @@ namespace Lib_STARS
             private set { lock (valueLock) { presentValue = value; } }
         }
 
-        public AxisDriver(StarsDriver starsDriver, AxisDriverConfig configParameter) : base(starsDriver, configParameter)
+        public AxisNode(StarsConnection starsConnection, AxisNodeConfig configParameter) : base(starsConnection, configParameter)
         {
             Config = configParameter;
         }
@@ -110,13 +110,13 @@ namespace Lib_STARS
             await RequestAsync("Preset", FormatValue(presetValue), cancellationToken: cancellationToken).ConfigureAwait(false);
         }
 
-        public class AxisDriverConfig : StarsNodeConfig
+        public class AxisNodeConfig : StarsNodeConfig
         {
             public int DecimalPlaces { get; set; } = 0;
 
-            public AxisDriverConfig() : base("pm16main.ch5", "Ch5") { }
+            public AxisNodeConfig() : base("pm16main.ch5", "Ch5") { }
 
-            public AxisDriverConfig(string nodeName, int decimalPlaces, string displayName = "") : base(nodeName, displayName)
+            public AxisNodeConfig(string nodeName, int decimalPlaces, string displayName = "") : base(nodeName, displayName)
             {
                 DecimalPlaces = decimalPlaces;
             }
@@ -134,12 +134,12 @@ namespace Lib_STARS
     }
 
     /// <summary>CT シリーズのカウンターノード。</summary>
-    public class CounterDriver : StarsNodeClient
+    public class CounterNode : StarsNodeClient
     {
         const int DefaultTimeoutMs = 3600000;
         const int MinValueParameterCount = 8;
 
-        public new CounterDriverConfig Config { get; }
+        public new CounterNodeConfig Config { get; }
 
         readonly object valueLock = new object();
 
@@ -159,7 +159,7 @@ namespace Lib_STARS
         int chNumber = 0;
         public int ChNumber { get { lock (valueLock) { return chNumber; } } }
 
-        public CounterDriver(StarsDriver starsDriver, CounterDriverConfig configParameter) : base(starsDriver, configParameter)
+        public CounterNode(StarsConnection starsConnection, CounterNodeConfig configParameter) : base(starsConnection, configParameter)
         {
             Config = configParameter;
         }
@@ -366,11 +366,11 @@ namespace Lib_STARS
             SendOrThrow("devsend GT_ACQ_DIF");
         }
 
-        public class CounterDriverConfig : StarsNodeConfig
+        public class CounterNodeConfig : StarsNodeConfig
         {
-            public CounterDriverConfig() : base("nct08", "CT32") { }
+            public CounterNodeConfig() : base("nct08", "CT32") { }
 
-            public CounterDriverConfig(string nodeName, string displayName = "") : base(nodeName, displayName) { }
+            public CounterNodeConfig(string nodeName, string displayName = "") : base(nodeName, displayName) { }
         }
 
         public class ValueChangedEventArgs : EventArgs

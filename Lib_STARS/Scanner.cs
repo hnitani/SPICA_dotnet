@@ -14,8 +14,8 @@ namespace Lib_STARS
         /// <summary>1 回のスキャンで測定できる点数の上限。</summary>
         public const int MaxPoints = 100000;
 
-        readonly AxisDriver axis;
-        readonly CounterDriver counter;
+        readonly AxisNode axis;
+        readonly CounterNode counter;
 
         readonly object resultLock = new object();
         readonly List<ScanResult> scanResults = new List<ScanResult>();
@@ -38,10 +38,10 @@ namespace Lib_STARS
         public event EventHandler<ScanStatusChangedEventArgs>? ScanStatusChanged;
         public event EventHandler<ScanResultAddedEventArgs>? ScanResultAdded;
 
-        public SimpleScanner(AxisDriver axisDriver, CounterDriver counterDriver)
+        public SimpleScanner(AxisNode axisNode, CounterNode counterNode)
         {
-            axis = axisDriver ?? throw new ArgumentNullException(nameof(axisDriver));
-            counter = counterDriver ?? throw new ArgumentNullException(nameof(counterDriver));
+            axis = axisNode ?? throw new ArgumentNullException(nameof(axisNode));
+            counter = counterNode ?? throw new ArgumentNullException(nameof(counterNode));
         }
 
         /// <summary>
