@@ -4,6 +4,7 @@
     <Project Path="SimpleScanApp/SimpleScanApp.csproj" Id="6061ff41-2d0d-4dbe-884b-8094bb7de636" />
   </Folder>
   <Folder Name="/Client/">
+    <Project Path="axis_converter/axis_converter.csproj" />
     <Project Path="mono/mono.csproj" />
   </Folder>
   <Folder Name="/Core/">
