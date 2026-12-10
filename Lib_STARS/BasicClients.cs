@@ -147,6 +147,20 @@ namespace Lib_STARS
             await RequestAsync($"Speed{SpeedName(speed)}", cancellationToken: cancellationToken).ConfigureAwait(false);
         }
 
+        /// <summary>移動に使う速度として選ばれている種類を問い合わせて返す。対応する装置は <see cref="SelectSpeedAsync"/> と同じ。</summary>
+        public async Task<AxisSpeed> GetSelectedSpeedAsync(CancellationToken cancellationToken = default)
+        {
+            var reply = await RequestAsync("GetSpeedSelected", cancellationToken: cancellationToken).ConfigureAwait(false);
+
+            return reply.Parameters.Trim() switch
+            {
+                "H" => AxisSpeed.High,
+                "M" => AxisSpeed.Middle,
+                "L" => AxisSpeed.Low,
+                _ => throw new StarsCommandException($"{NodeName}: unexpected GetSpeedSelected reply: {reply.Parameters}", reply),
+            };
+        }
+
         static string SpeedName(AxisSpeed speed) => speed switch
         {
             AxisSpeed.High => "High",

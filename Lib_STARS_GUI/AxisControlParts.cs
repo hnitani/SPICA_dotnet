@@ -1,3 +1,4 @@
+using System.Reflection;
 using Lib_STARS;
 
 namespace Lib_STARS_GUI
@@ -19,6 +20,22 @@ namespace Lib_STARS_GUI
         public AxisControlParts()
         {
             InitializeComponent();
+
+            // CheckedChanged は起動時の反映でも発生するので、操作による変更だけを拾える Click を使う。
+            radioButton_spdH.Click += (_, _) => SelectSpeed(AxisSpeed.High);
+            radioButton_spdM.Click += (_, _) => SelectSpeed(AxisSpeed.Middle);
+            radioButton_spdL.Click += (_, _) => SelectSpeed(AxisSpeed.Low);
+
+            // ダブルクリックでその速度の値を設定する。
+            EnableDoubleClick(radioButton_spdH);
+            EnableDoubleClick(radioButton_spdM);
+            EnableDoubleClick(radioButton_spdL);
+            radioButton_spdH.MouseDoubleClick += (_, e) => { if (e.Button == MouseButtons.Left) EditSpeed(AxisSpeed.High); };
+            radioButton_spdM.MouseDoubleClick += (_, e) => { if (e.Button == MouseButtons.Left) EditSpeed(AxisSpeed.Middle); };
+            radioButton_spdL.MouseDoubleClick += (_, e) => { if (e.Button == MouseButtons.Left) EditSpeed(AxisSpeed.Low); };
+
+            // 現在値の表示欄をダブルクリックするとプリセットする。
+            textBox1.MouseDoubleClick += (_, e) => { if (e.Button == MouseButtons.Left) Preset(); };
 
             timer.Tick += (_, _) => UpdateDisp();
             Disposed += (_, _) =>
@@ -48,6 +65,8 @@ namespace Lib_STARS_GUI
                 if (ok)
                 {
                     numericUpDown8.Value = Math.Clamp(axis.PresentValue, numericUpDown8.Minimum, numericUpDown8.Maximum);
+                    await ShowSelectedSpeedAsync();
+                    if (IsDisposed) return;
                 }
                 else
                 {
@@ -73,6 +92,100 @@ namespace Lib_STARS_GUI
                 groupBox1.Text = param.AxisName;
             }
             textBox1.Text = axis.PresentValue.ToString($"F{param.DecimalPlaces}");
+        }
+
+        // 装置で選ばれている速度をラジオボタンに反映する。
+        // 速度の選択に対応していない軸(PM16C-04 / 04S など)では、ラジオボタンを無効にする。
+        async Task ShowSelectedSpeedAsync()
+        {
+            if (axis == null) return;
+
+            AxisSpeed? selected = null;
+            try
+            {
+                selected = await axis.GetSelectedSpeedAsync();
+            }
+            catch (Exception ex) when (ex is StarsCommandException or TimeoutException)
+            {
+                System.Diagnostics.Debug.WriteLine(ex.Message);
+            }
+            if (IsDisposed) return;
+
+            radioButton_spdH.Checked = selected == AxisSpeed.High;
+            radioButton_spdM.Checked = selected == AxisSpeed.Middle;
+            radioButton_spdL.Checked = selected == AxisSpeed.Low;
+            radioButton_spdH.Enabled = radioButton_spdM.Enabled = radioButton_spdL.Enabled = selected != null;
+        }
+
+        private async void SelectSpeed(AxisSpeed speed)
+        {
+            if (axis == null) return;
+
+            try
+            {
+                await axis.SelectSpeedAsync(speed);
+            }
+            catch (Exception ex)
+            {
+                if (IsDisposed) return;
+                MessageBox.Show($"{param.AxisName}: {ex.Message}");
+
+                // 変更できなかったので、装置の状態に表示を戻す。
+                await ShowSelectedSpeedAsync();
+            }
+        }
+
+        // RadioButton は既定ではダブルクリックのイベントが発生せず、有効にする公開 API もない。
+        static void EnableDoubleClick(RadioButton radioButton)
+        {
+            typeof(Control)
+                .GetMethod("SetStyle", BindingFlags.Instance | BindingFlags.NonPublic)!
+                .Invoke(radioButton, new object[] { ControlStyles.StandardClick | ControlStyles.StandardDoubleClick, true });
+        }
+
+        private async void EditSpeed(AxisSpeed speed)
+        {
+            if (axis == null) return;
+
+            try
+            {
+                int current = await axis.GetSpeedAsync(speed);
+                if (IsDisposed) return;
+
+                // 設定できる範囲は装置によるので、ここでは絞らずに装置側の判定に任せる。
+                using var dialog = new ValueInputDialog(param.AxisName, $"{speed} speed:", current, 0, int.MaxValue);
+                if (dialog.ShowDialog(this) != DialogResult.OK) return;
+
+                await axis.SetSpeedAsync(speed, (int)dialog.Value);
+            }
+            catch (Exception ex)
+            {
+                if (IsDisposed) return;
+                MessageBox.Show($"{param.AxisName}: {ex.Message}");
+            }
+        }
+
+        // 軸は動かさず、現在位置の値を書き換える。
+        private async void Preset()
+        {
+            if (axis == null) return;
+
+            using var dialog = new ValueInputDialog(param.AxisName, $"Preset present value ({param.UnitLabel}):", axis.PresentValue,
+                numericUpDown8.Minimum, numericUpDown8.Maximum, param.DecimalPlaces, "Preset");
+            if (dialog.ShowDialog(this) != DialogResult.OK) return;
+
+            try
+            {
+                await axis.PresetValueAsync(dialog.Value);
+
+                // 装置が通知しなくても表示が追従するように、読み直す。
+                await axis.GetPresentValueAsync();
+            }
+            catch (Exception ex)
+            {
+                if (IsDisposed) return;
+                MessageBox.Show($"{param.AxisName}: {ex.Message}");
+            }
         }
 
         private async void Motor_Move(decimal value)

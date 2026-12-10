@@ -35,7 +35,7 @@
             // button1
             // 
             button1.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            button1.Location = new Point(728, 98);
+            button1.Location = new Point(893, 98);
             button1.Name = "button1";
             button1.Size = new Size(75, 23);
             button1.TabIndex = 1;
@@ -58,7 +58,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(815, 133);
+            ClientSize = new Size(980, 133);
             Controls.Add(button2);
             Controls.Add(button1);
             Name = "Form1";

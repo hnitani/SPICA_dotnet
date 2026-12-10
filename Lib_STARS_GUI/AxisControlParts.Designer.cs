@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
+            label1 = new Label();
             button8 = new Button();
             textBox1 = new TextBox();
             numericUpDown6 = new NumericUpDown();
@@ -36,7 +37,9 @@
             button10 = new Button();
             button12 = new Button();
             button15 = new Button();
-            label1 = new Label();
+            radioButton_spdH = new RadioButton();
+            radioButton_spdM = new RadioButton();
+            radioButton_spdL = new RadioButton();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)numericUpDown8).BeginInit();
@@ -44,6 +47,9 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(radioButton_spdL);
+            groupBox1.Controls.Add(radioButton_spdM);
+            groupBox1.Controls.Add(radioButton_spdH);
             groupBox1.Controls.Add(label1);
             groupBox1.Controls.Add(button8);
             groupBox1.Controls.Add(textBox1);
@@ -56,10 +62,19 @@
             groupBox1.Margin = new Padding(5);
             groupBox1.Name = "groupBox1";
             groupBox1.Padding = new Padding(5);
-            groupBox1.Size = new Size(700, 66);
+            groupBox1.Size = new Size(862, 66);
             groupBox1.TabIndex = 42;
             groupBox1.TabStop = false;
             groupBox1.Text = "AxisName";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(128, 31);
+            label1.Name = "label1";
+            label1.Size = new Size(55, 19);
+            label1.TabIndex = 38;
+            label1.Text = "label1";
             // 
             // button8
             // 
@@ -133,7 +148,7 @@
             // button15
             // 
             button15.Font = new Font("MS UI Gothic", 12F, FontStyle.Regular, GraphicsUnit.Point, 128);
-            button15.Location = new Point(713, 21);
+            button15.Location = new Point(877, 24);
             button15.Margin = new Padding(5);
             button15.Name = "button15";
             button15.Size = new Size(70, 43);
@@ -142,14 +157,38 @@
             button15.UseVisualStyleBackColor = true;
             button15.Click += Button15_Click;
             // 
-            // label1
+            // radioButton_spdH
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(128, 31);
-            label1.Name = "label1";
-            label1.Size = new Size(55, 19);
-            label1.TabIndex = 38;
-            label1.Text = "label1";
+            radioButton_spdH.AutoSize = true;
+            radioButton_spdH.Location = new Point(693, 27);
+            radioButton_spdH.Name = "radioButton_spdH";
+            radioButton_spdH.Size = new Size(43, 23);
+            radioButton_spdH.TabIndex = 39;
+            radioButton_spdH.TabStop = true;
+            radioButton_spdH.Text = "Hi";
+            radioButton_spdH.UseVisualStyleBackColor = true;
+            // 
+            // radioButton_spdM
+            // 
+            radioButton_spdM.AutoSize = true;
+            radioButton_spdM.Location = new Point(742, 27);
+            radioButton_spdM.Name = "radioButton_spdM";
+            radioButton_spdM.Size = new Size(54, 23);
+            radioButton_spdM.TabIndex = 40;
+            radioButton_spdM.TabStop = true;
+            radioButton_spdM.Text = "Mid";
+            radioButton_spdM.UseVisualStyleBackColor = true;
+            // 
+            // radioButton_spdL
+            // 
+            radioButton_spdL.AutoSize = true;
+            radioButton_spdL.Location = new Point(802, 27);
+            radioButton_spdL.Name = "radioButton_spdL";
+            radioButton_spdL.Size = new Size(47, 23);
+            radioButton_spdL.TabIndex = 41;
+            radioButton_spdL.TabStop = true;
+            radioButton_spdL.Text = "Lo";
+            radioButton_spdL.UseVisualStyleBackColor = true;
             // 
             // AxisControlParts
             // 
@@ -159,7 +198,7 @@
             Controls.Add(groupBox1);
             Margin = new Padding(4, 4, 4, 0);
             Name = "AxisControlParts";
-            Size = new Size(793, 79);
+            Size = new Size(958, 79);
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)numericUpDown6).EndInit();
@@ -179,5 +218,8 @@
         private System.Windows.Forms.Button button12;
         private System.Windows.Forms.Button button15;
         private Label label1;
+        private RadioButton radioButton_spdL;
+        private RadioButton radioButton_spdM;
+        private RadioButton radioButton_spdH;
     }
 }
